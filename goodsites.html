@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GoodSites.in | Build · Grow · Lead | AI-Powered Web Agency Delhi</title>
+  <meta name="description" content="AI-powered web development agency based in Delhi, India. Fast, bespoke, human-reviewed websites and AI automations for growing businesses.">
+  
+  <!-- Google Fonts: Poppins (Weights: 400, 500, 600, 700) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0c0f14;
+      --surface: #141923;
+      --surface-elevated: #1b2230;
+      --line: rgba(255, 255, 255, 0.08);
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #00d29d;
+      --accent-glow: rgba(0, 210, 157, 0.2);
+      --accent-hover: #00b887;
+      --danger: #f87171;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --container: 1180px;
+      --font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-elevated: #f1f5f9;
+      --line: rgba(0, 0, 0, 0.08);
+      --ink: #0f172a;
+      --muted: #64748b;
+      --accent: #00a87a;
+      --accent-glow: rgba(0, 168, 122, 0.15);
+      --accent-hover: #008f67;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Headings */
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--ink);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    /* Poppins typography: max clamp calibrated for 360px mobile viewports */
+    h1 {
+      font-size: clamp(1.9rem, 5.2vw, 3.25rem);
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 3.8vw, 2.25rem);
+      margin-bottom: 0.75rem;
+    }
+
+    h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+    }
+
+    /* Form Controls: Explicit Poppins & Fallback Stack */
+    input, button, select, textarea {
+      font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navigation Bar */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .brand-logo span.logo-tag {
+      color: var(--accent);
+      background: var(--accent-glow);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      margin-left: 1px;
+    }
+
+    .brand-subline {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .brand-subline {
+        display: inline-block;
+      }
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    @media (min-width: 860px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.925rem;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .theme-toggle {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--ink);
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+    }
+
+    .theme-toggle svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.925rem;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #0c0f14;
+      box-shadow: 0 4px 14px var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      color: #0c0f14;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--line);
+      color: var(--ink);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--muted);
+      background: var(--surface);
+    }
+
+    /* Interactive Mouse-Following Green Glow Effect */
+    .hero-section {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(40px, 6vw, 76px) 0 clamp(48px, 7vw, 84px);
+    }
+
+    .hero-glow-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .hero-glow-orb {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 700px;
+      height: 700px;
+      margin-top: -350px;
+      margin-left: -350px;
+      border-radius: 50%;
+      background: radial-gradient(circle closest-side, rgba(0, 210, 157, 0.22) 0%, rgba(0, 168, 122, 0.09) 45%, rgba(12, 15, 20, 0) 75%);
+      mix-blend-mode: screen;
+      pointer-events: none;
+      will-change: transform, opacity;
+      transform: translate3d(280px, 220px, 0) scale(1);
+      opacity: 0.85;
+      transition: opacity 0.35s ease, transform 0.1s ease-out;
+    }
+
+    [data-theme="light"] .hero-glow-orb {
+      background: radial-gradient(circle closest-side, rgba(0, 168, 122, 0.16) 0%, rgba(0, 210, 157, 0.06) 45%, rgba(248, 250, 252, 0) 75%);
+      mix-blend-mode: multiply;
+      opacity: 0.7;
+    }
+
+    .hero-section .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Hero Section with Split 2-Column Grid */
+    .hero-section {
+      padding: clamp(40px, 6vw, 76px) 0 clamp(48px, 7vw, 84px);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+      text-align: left;
+      margin-bottom: clamp(36px, 5vw, 56px);
+    }
+
+    @media (min-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 48px;
+      }
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-title {
+      margin-bottom: 1.15rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .hero-title .gradient-text {
+      background: linear-gradient(135deg, var(--ink) 30%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      font-size: clamp(0.975rem, 2vw, 1.125rem);
+      line-height: 1.7;
+      margin-bottom: 1.75rem;
+      max-width: 540px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-trust-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .hero-trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .hero-trust-item svg {
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Hero Lead Card (Right Side) */
+    .hero-lead-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: clamp(20px, 3.5vw, 32px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+      position: relative;
+    }
+
+    [data-theme="light"] .hero-lead-card {
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.06);
+    }
+
+    .hero-form-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-glow);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-lead-header h3 {
+      font-size: clamp(1.2rem, 2.5vw, 1.35rem);
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .hero-lead-header p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+
+    .hero-lead-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hero-submit-btn {
+      width: 100%;
+      padding: 13px 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .hero-form-micro {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.775rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    .hero-form-micro svg {
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Stats Grid rule with Poppins explicitly defined */
+    .stats {
+      font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", sans-serif;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 16px;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.825rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Section Tag & Headers (Increased Size) */
+    .section-tag {
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+
+    h2 {
+      font-size: clamp(1.85rem, 4.2vw, 2.75rem);
+      line-height: 1.2;
+      margin-bottom: 0.85rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Stat Cards with Icons */
+    .stat-item {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .stat-icon {
+      width: 40px;
+      height: 40px;
+      margin-bottom: 8px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-glow);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+
+    .stat-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    /* Pricing Package Icons */
+    .pkg-title-wrapper {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pkg-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      background: var(--accent-glow);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .pkg-icon svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    /* Social Icons Styling */
+    .social-contact-wrapper {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .social-title {
+      font-size: 0.825rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .social-whatsapp-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #25d366;
+      color: #0c0f14 !important;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      margin-bottom: 14px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.25);
+    }
+
+    .social-whatsapp-pill:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.35);
+    }
+
+    .social-icons-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .social-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+      transition: all 0.2s ease;
+    }
+
+    .social-btn:hover {
+      background: var(--accent-glow);
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .social-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .footer-logo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    /* Section Header */
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto clamp(36px, 6vw, 54px);
+    }
+
+    .section-tag {
+      font-size: 0.825rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    /* Services Grid */
+    .services-section {
+      padding: clamp(48px, 8vw, 80px) 0;
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .service-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--accent-glow);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .service-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      font-size: 0.925rem;
+      margin-bottom: 16px;
+      flex-grow: 1;
+    }
+
+    .service-deliverable {
+      font-size: 0.85rem;
+      background: var(--surface);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--accent);
+      color: var(--ink);
+    }
+
+    .service-deliverable strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Why Section (.wh & .wh b rules) */
+    .why-section {
+      padding: clamp(54px, 8vw, 88px) 0;
+    }
+
+    .wh-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .wh {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      position: relative;
+    }
+
+    /* Explicit requirement: .wh b rule uses Poppins and bold weight */
+    .wh b {
+      font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-weight: 700;
+      color: var(--ink);
+      font-size: clamp(1.25rem, 2.6vw, 1.42rem);
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .wh p {
+      font-size: 0.9rem;
+      margin-bottom: 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .wh-badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-glow);
+      padding: 2px 8px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+
+    /* Pricing Section */
+    .pricing-section {
+      padding: clamp(48px, 8vw, 88px) 0;
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .pricing-table-wrapper {
+      overflow-x: auto;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--bg);
+      margin-bottom: 2rem;
+    }
+
+    .pricing-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+      min-width: 650px;
+    }
+
+    .pricing-table th, .pricing-table td {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .pricing-table th {
+      background: var(--surface-elevated);
+      font-weight: 600;
+      color: var(--ink);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .pricing-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .pricing-table td.pkg-name {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .pricing-table td.pkg-price {
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .pricing-notes {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.6;
+      background: var(--bg);
+      border: 1px dashed var(--line);
+      padding: 16px 20px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Contact Section */
+    .contact-section {
+      padding: clamp(54px, 8vw, 96px) 0;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+
+    @media (min-width: 860px) {
+      .contact-grid {
+        grid-template-columns: 1fr 1.25fr;
+      }
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .contact-box h4 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .contact-form {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: clamp(20px, 4vw, 36px);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      color: var(--ink);
+      font-weight: 600;
+      transition: border-color 0.2s;
+    }
+
+    /* Disappear prototype / placeholder text on mouse click & focus */
+    .form-group input:focus::placeholder,
+    .form-group textarea:focus::placeholder {
+      opacity: 0 !important;
+      color: transparent !important;
+      transition: opacity 0.15s ease, color 0.15s ease;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      font-weight: 500;
+      color: var(--muted);
+      opacity: 0.85;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 40px 0 24px;
+      background: var(--bg);
+      text-align: center;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .footer-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 640px) {
+      .footer-content {
+        flex-direction: row;
+        justify-content: space-between;
+      }
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+    /* Mobile adjustments for 360px viewport */
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 16px;
+      }
+      .hero-grid {
+        gap: 28px;
+      }
+      .hero-lead-card {
+        padding: 20px 16px;
+      }
+      .hero-trust-list {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .btn {
+        width: 100%;
+      }
+      .hero-cta {
+        flex-direction: column;
+        width: 100%;
+      }
+      .stats {
+        grid-template-columns: 1fr 1fr;
+        padding: 16px 12px;
+      }
+      .brand-logo {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="header">
+    <div class="container">
+      <div class="nav-wrapper">
+        <a href="#" class="brand-logo" aria-label="GoodSites.in Home">
+          <span>GoodSites<span class="logo-tag">.in</span></span>
+          <span class="brand-subline">Build · Grow · Lead</span>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="#">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#why">Why Us</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <div class="header-actions">
+          <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle light/dark theme" title="Toggle theme">
+            <!-- Moon icon for dark theme (default), Sun for light -->
+            <svg id="themeIcon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+          <a href="#contact" class="btn btn-primary" style="display:none; padding: 8px 16px; font-size: 0.85rem;" id="headerCta">Get Quote</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-glow-layer" aria-hidden="true"><div class="hero-glow-orb"></div></div>
+      <div class="container">
+        <div class="hero-grid">
+          <!-- Left Column: Content -->
+          <div class="hero-content">
+            <h1 class="hero-title">
+              Modern Websites Engineered to <br>
+              <span class="gradient-text">Build · Grow · Lead</span>
+            </h1>
+
+            <p class="hero-desc">
+              We are a Delhi-based web agency building lightning-fast websites and custom AI automations for startups, growing brands, and businesses across India.
+            </p>
+
+            <div class="hero-cta">
+              <a href="#pricing" class="btn btn-primary">Explore Packages</a>
+              <a href="#contact" class="btn btn-outline">Book a Call</a>
+            </div>
+
+            <div class="hero-trust-list">
+              <span class="hero-trust-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Built by Senior Developers
+              </span>
+              <span class="hero-trust-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Loads in Under 2 Seconds
+              </span>
+              <span class="hero-trust-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                You Own 100% of Your Website
+              </span>
+            </div>
+          </div>
+
+          <!-- Right Column: Lead Capture Form -->
+          <div class="hero-lead-card">
+            <div class="hero-lead-header">
+              <h3>Get a Free Project Quote</h3>
+              <p>Share your requirement to receive a scoped estimate and timeline within 1 working day.</p>
+            </div>
+
+            <form class="hero-lead-form" onsubmit="event.preventDefault(); alert('Thank you! Your quote request has been received. Our team will contact you within 1 business day.');">
+              <div class="form-group">
+                <label for="hero-name">Your Name / Business</label>
+                <input type="text" id="hero-name" required placeholder="e.g. Rahul Sharma (FinTech Corp)">
+              </div>
+
+              <div class="form-group">
+                <label for="hero-phone">Phone / WhatsApp</label>
+                <input type="tel" id="hero-phone" required placeholder="+91 98765 43210">
+              </div>
+
+              <div class="form-group">
+                <label for="hero-service">Required Service</label>
+                <select id="hero-service">
+                  <option value="business">Business / Brand Website (₹35,000 – ₹60,000)</option>
+                  <option value="starter">Starter Website (₹15,000 – ₹25,000)</option>
+                  <option value="ecommerce">Ecommerce Website (₹60,000 – ₹1,50,000)</option>
+                  <option value="changes">Website Changes & Speed Fixes (₹500 – ₹1,000/hr)</option>
+                  <option value="automation">AI Automation & Chatbots (from ₹20,000)</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn btn-primary hero-submit-btn">
+                <span>Book a Call</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </button>
+
+              <div class="hero-form-micro">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                <span>Zero spam. Direct call from a senior technical developer in Delhi.</span>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Key Metrics with .stats class (6 Verified Claims with Icons) -->
+        <div class="stats">
+          <div class="stat-item">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path></svg>
+            </div>
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Customer Satisfaction</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+            </div>
+            <div class="stat-number">Custom</div>
+            <div class="stat-label">Bespoke Designing</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            </div>
+            <div class="stat-number">Top-Tier</div>
+            <div class="stat-label">Brand Authority &amp; Trust</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+            </div>
+            <div class="stat-number">Fair</div>
+            <div class="stat-label">Reasonable Price</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            </div>
+            <div class="stat-number">2x</div>
+            <div class="stat-label">Faster Delivery</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            </div>
+            <div class="stat-number">95+</div>
+            <div class="stat-label">PageSpeed Score</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">What We Deliver</div>
+          <h2>Specialized Web Development &amp; AI Automations</h2>
+          <p>End-to-end digital craft tailored to high-growth Indian enterprises.</p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+            </div>
+            <h3>Web Development</h3>
+            <p>We build fast, clean, and modern websites from scratch. Your site looks great on phones, tablets, and laptops, and turns visitors into customers.</p>
+            <div class="service-deliverable">
+              <strong>You Receive:</strong> Live website, clean source code, and complete ownership.
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+            </div>
+            <h3>Website Changes &amp; Fixes</h3>
+            <p>We fix bugs, update text and banners, redesign old layouts, and make your site load in under 2 seconds without any downtime.</p>
+            <div class="service-deliverable">
+              <strong>You Receive:</strong> Speed audit, mobile fixes, and tested live updates.
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+            </div>
+            <h3>Brand Website</h3>
+            <p>We create a premium, trustworthy website that showcases your brand, builds credibility with clients, and makes your business stand out.</p>
+            <div class="service-deliverable">
+              <strong>You Receive:</strong> Custom UI design, easy CMS to edit content, and SEO setup.
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+            </div>
+            <h3>Ecommerce Website</h3>
+            <p>We launch online stores with simple shopping carts, UPI and card payments, cash on delivery, and automated order tracking.</p>
+            <div class="service-deliverable">
+              <strong>You Receive:</strong> Product catalog, payment gateway, and order manager.
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            </div>
+            <h3>AI Automation</h3>
+            <p>We set up smart AI chatbots and WhatsApp workflows that reply to customer inquiries instantly and capture leads 24/7.</p>
+            <div class="service-deliverable">
+              <strong>You Receive:</strong> Custom AI chatbot, WhatsApp notifications, and CRM sync.
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><polyline points="11 8 11 11 14 11"></polyline></svg>
+            </div>
+            <h3>Google SEO &amp; Local Ranking</h3>
+            <p>We optimize your website to rank at the top of Google Search and Google Maps so local customers find you before your competitors.</p>
+            <div class="service-deliverable">
+              <strong>You Receive:</strong> On-page SEO, keyword targeting, Google Business profile setup, and search sitemap.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why GoodSites.in Section (.wh and .wh b rules) -->
+    <section id="why" class="why-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">The GoodSites Advantage</div>
+          <h2>Why Businesses Choose GoodSites.in</h2>
+          <p>Specific architectural and operational standards that separate us from conventional agencies.</p>
+        </div>
+
+        <div class="wh-grid">
+          <div class="wh">
+            <span class="wh-badge">Quality Rigour</span>
+            <b>AI Speed + 100% Human Verification</b>
+            <p>We leverage AI to scaffold prototypes in hours, but senior developers manually audit every CSS rule, database call, and security header.</p>
+          </div>
+
+          <div class="wh">
+            <span class="wh-badge">Local Fit</span>
+            <b>Engineered for the Indian Ecosystem</b>
+            <p>Native integration for UPI QR, Razorpay, Cashfree, automated WhatsApp customer messages, and fast CDN edge routing across Indian cities.</p>
+          </div>
+
+          <div class="wh">
+            <span class="wh-badge">Performance</span>
+            <b>Guaranteed 90+ Google PageSpeed</b>
+            <p>Zero bloated templates or sluggish page builders. Clean code guarantees sub-1.5s load times even on modest mobile networks.</p>
+          </div>
+
+          <div class="wh">
+            <span class="wh-badge">Independence</span>
+            <b>Complete Code & Asset Ownership</b>
+            <p>You retain 100% ownership of your source code, domain, CMS, and hosting. Zero lock-in, zero hostage platform fees.</p>
+          </div>
+
+          <div class="wh">
+            <span class="wh-badge">Transparency</span>
+            <b>Direct Technical Accountability</b>
+            <p>Collaborate directly with our technical developers in Delhi. No non-technical account managers slowing down execution.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Transparent Investments</div>
+          <h2>Package Pricing & Engagements</h2>
+          <p>Clear, fixed-scope proposals tailored for Indian startups and SMBs (excl. 18% GST).</p>
+        </div>
+
+        <div class="pricing-table-wrapper">
+          <table class="pricing-table">
+            <thead>
+              <tr>
+                <th>Package</th>
+                <th>Best For</th>
+                <th>What You Get</th>
+                <th>Timeline</th>
+                <th>Price (INR)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="pkg-name">
+                  <div class="pkg-title-wrapper">
+                    <span class="pkg-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                    </span>
+                    <span>Starter Website</span>
+                  </div>
+                </td>
+                <td>Small local businesses &amp; freelancers</td>
+                <td>Up to 5 pages, mobile-friendly design, contact form, WhatsApp button, Google Maps, and fast loading</td>
+                <td>7 – 10 days</td>
+                <td class="pkg-price">₹15,000 – ₹25,000</td>
+              </tr>
+              <tr>
+                <td class="pkg-name">
+                  <div class="pkg-title-wrapper">
+                    <span class="pkg-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+                    </span>
+                    <span>Business / Brand Website</span>
+                  </div>
+                </td>
+                <td>Growing companies &amp; startups</td>
+                <td>Up to 10 pages, custom modern design, easy CMS to edit content, Google SEO setup, and 30-day support</td>
+                <td>2 – 3 weeks</td>
+                <td class="pkg-price">₹35,000 – ₹60,000</td>
+              </tr>
+              <tr>
+                <td class="pkg-name">
+                  <div class="pkg-title-wrapper">
+                    <span class="pkg-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                    </span>
+                    <span>Ecommerce Store</span>
+                  </div>
+                </td>
+                <td>Online shops &amp; D2C brands</td>
+                <td>Product catalog, shopping cart, UPI / Card / COD payments, order tracking, and GST invoices</td>
+                <td>3 – 4 weeks</td>
+                <td class="pkg-price">₹60,000 – ₹1,50,000</td>
+              </tr>
+              <tr>
+                <td class="pkg-name">
+                  <div class="pkg-title-wrapper">
+                    <span class="pkg-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+                    </span>
+                    <span>Website Changes &amp; Fixes</span>
+                  </div>
+                </td>
+                <td>Existing sites needing quick fixes</td>
+                <td>Speed fixes, mobile layout repair, text/image edits, and security updates</td>
+                <td>24 – 48 hours</td>
+                <td class="pkg-price">₹500 – ₹1,000 / hr</td>
+              </tr>
+              <tr>
+                <td class="pkg-name">
+                  <div class="pkg-title-wrapper">
+                    <span class="pkg-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"></rect><circle cx="12" cy="5" r="2"></circle><path d="M12 7v4"></path><line x1="8" y1="16" x2="8" y2="16"></line><line x1="16" y1="16" x2="16" y2="16"></line></svg>
+                    </span>
+                    <span>AI Automation</span>
+                  </div>
+                </td>
+                <td>Businesses wanting 24/7 lead capture</td>
+                <td>AI chatbot for your website, automated WhatsApp replies, email alerts, and lead capture</td>
+                <td>10 – 14 days</td>
+                <td class="pkg-price">₹20,000 setup +<br>₹3,000 – ₹10,000/mo</td>
+              </tr>
+              <tr>
+                <td class="pkg-name">
+                  <div class="pkg-title-wrapper">
+                    <span class="pkg-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    </span>
+                    <span>Monthly Care Plan</span>
+                  </div>
+                </td>
+                <td>Total peace of mind &amp; maintenance</td>
+                <td>Cloud hosting, weekly backups, security monitoring, and regular developer updates</td>
+                <td>Monthly Retainer</td>
+                <td class="pkg-price">₹2,000 – ₹8,000 / mo</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pricing-notes">
+          <strong>Commercial Terms:</strong> Standard milestone schedule is 50% advance, 30% upon design approval, and 20% prior to final live launch. All packages include a 30-day post-launch technical warranty. Quotes remain valid for 30 calendar days. Prices are indicative and final quote depends on technical scope.
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Discovery Call Section -->
+    <section id="contact" class="contact-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Get Started</div>
+          <h2>Reach Out to Us</h2>
+          <p>Share your project requirements and receive a detailed quote within one working day.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info">
+            <div class="contact-box">
+              <h4>Direct Contact</h4>
+              <p>Email: <a href="mailto:hello@goodsites.in">hello@goodsites.in</a></p>
+              <p>Web: <a href="https://goodsites.in">goodsites.in</a></p>
+              <p>Base: New Delhi, India</p>
+
+              <div class="social-contact-wrapper">
+                <div class="social-title">Chat on WhatsApp</div>
+                <a href="https://wa.me/919718392257" target="_blank" rel="noopener noreferrer" class="social-whatsapp-pill">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.584 1.761.815 2.796.815 3.182 0 5.768-2.587 5.769-5.767.001-3.182-2.585-5.801-5.769-5.801zm3.376 8.204c-.149.42-.767.77-1.077.818-.309.049-.711.082-2.296-.549-1.585-.63-2.614-2.23-2.693-2.336-.079-.105-.644-.856-.644-1.633 0-.777.408-1.159.553-1.316.145-.157.316-.197.42-.197.105 0 .211.002.302.007.098.005.228-.037.356.271.131.315.447 1.09.486 1.17.039.079.066.171.013.276-.053.105-.079.171-.157.263-.079.092-.165.205-.236.276-.079.079-.161.165-.069.323.092.158.409.675.877 1.092.602.536 1.109.702 1.267.781.158.079.25.066.342-.039.092-.105.395-.46.5-.618.105-.158.211-.132.355-.079.145.053.921.434 1.079.513.158.079.263.118.303.184.039.066.039.381-.11.801z"/></svg>
+                  <span>+91 9718392257</span>
+                </a>
+
+                <div class="social-title">Follow Us</div>
+                <div class="social-icons-row">
+                  <a href="https://wa.me/919718392257" target="_blank" rel="noopener noreferrer" class="social-btn" title="WhatsApp" aria-label="WhatsApp">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.584 1.761.815 2.796.815 3.182 0 5.768-2.587 5.769-5.767.001-3.182-2.585-5.801-5.769-5.801zm3.376 8.204c-.149.42-.767.77-1.077.818-.309.049-.711.082-2.296-.549-1.585-.63-2.614-2.23-2.693-2.336-.079-.105-.644-.856-.644-1.633 0-.777.408-1.159.553-1.316.145-.157.316-.197.42-.197.105 0 .211.002.302.007.098.005.228-.037.356.271.131.315.447 1.09.486 1.17.039.079.066.171.013.276-.053.105-.079.171-.157.263-.079.092-.165.205-.236.276-.079.079-.161.165-.069.323.092.158.409.675.877 1.092.602.536 1.109.702 1.267.781.158.079.25.066.342-.039.092-.105.395-.46.5-.618.105-.158.211-.132.355-.079.145.053.921.434 1.079.513.158.079.263.118.303.184.039.066.039.381-.11.801z"/></svg>
+                  </a>
+                  <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-btn" title="Instagram" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                  </a>
+                  <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-btn" title="Facebook" aria-label="Facebook">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                  </a>
+                  <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-btn" title="LinkedIn" aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                  </a>
+                  <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-btn" title="YouTube" aria-label="YouTube">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="#0c0f14"></polygon></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-box">
+              <h4>Turnaround Commitment</h4>
+              <p>We review every project brief within 24 business hours and deliver a fixed-scope Statement of Work and milestone timeline.</p>
+            </div>
+          </div>
+
+          <form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you! Your inquiry has been recorded. Our team will contact you within 1 working day.');">
+            <div class="form-group">
+              <label for="name">Your Name / Company Name</label>
+              <input type="text" id="name" required placeholder="e.g. Rahul Sharma (FinTech Innovations)">
+            </div>
+
+            <div class="form-group">
+              <label for="email">Business Email Address</label>
+              <input type="email" id="email" required placeholder="name@company.com">
+            </div>
+
+            <div class="form-group">
+              <label for="package">Interested Package</label>
+              <select id="package">
+                <option value="business">Business / Brand Website (₹35,000 – ₹60,000)</option>
+                <option value="starter">Starter Website (₹15,000 – ₹25,000)</option>
+                <option value="ecommerce">Ecommerce Website (₹60,000 – ₹1,50,000)</option>
+                <option value="changes">Website Changes & Speed Fixes (₹500 – ₹1,000/hr)</option>
+                <option value="automation">AI Automation & Chatbots (from ₹20,000)</option>
+                <option value="care">Monthly Care Plan (₹2,000 – ₹8,000/mo)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="notes">Project Scope & Notes</label>
+              <textarea id="notes" rows="4" placeholder="Briefly describe your requirements, reference websites, or target launch date..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 12px;">
+              Request Detailed Proposal
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <a href="#" class="footer-logo-link" aria-label="GoodSites.in Home">
+            <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect width="32" height="32" rx="8" fill="var(--accent)"></rect>
+              <path d="M9 16.5L14 21.5L23 11.5" stroke="#0c0f14" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <span>GoodSites<span class="logo-tag">.in</span></span>
+          </a>
+          <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 12px;">Build &middot; Grow &middot; Lead &mdash; New Delhi, India</p>
+
+          <div class="social-icons-row" style="margin-top: 8px;">
+            <a href="https://wa.me/919718392257" target="_blank" rel="noopener noreferrer" class="social-btn" title="WhatsApp" aria-label="WhatsApp">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.584 1.761.815 2.796.815 3.182 0 5.768-2.587 5.769-5.767.001-3.182-2.585-5.801-5.769-5.801zm3.376 8.204c-.149.42-.767.77-1.077.818-.309.049-.711.082-2.296-.549-1.585-.63-2.614-2.23-2.693-2.336-.079-.105-.644-.856-.644-1.633 0-.777.408-1.159.553-1.316.145-.157.316-.197.42-.197.105 0 .211.002.302.007.098.005.228-.037.356.271.131.315.447 1.09.486 1.17.039.079.066.171.013.276-.053.105-.079.171-.157.263-.079.092-.165.205-.236.276-.079.079-.161.165-.069.323.092.158.409.675.877 1.092.602.536 1.109.702 1.267.781.158.079.25.066.342-.039.092-.105.395-.46.5-.618.105-.158.211-.132.355-.079.145.053.921.434 1.079.513.158.079.263.118.303.184.039.066.039.381-.11.801z"/></svg>
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-btn" title="Instagram" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </a>
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-btn" title="Facebook" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-btn" title="LinkedIn" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+            </a>
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-btn" title="YouTube" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="#0c0f14"></polygon></svg>
+            </a>
+          </div>
+        </div>
+
+        <ul class="footer-links">
+          <li><a href="#">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#why">Why Us</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p>&copy; 2026 GoodSites.in. All rights reserved. New Delhi, India.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Light/Dark Mode Switch Script -->
+  <script>
+    (function() {
+      const toggleBtn = document.getElementById('themeToggle');
+      const htmlEl = document.documentElement;
+      const themeIcon = document.getElementById('themeIcon');
+
+      function updateIcon(isDark) {
+        if (isDark) {
+          // Moon icon
+          themeIcon.innerHTML = '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>';
+        } else {
+          // Sun icon
+          themeIcon.innerHTML = '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>';
+        }
+      }
+
+      toggleBtn.addEventListener('click', function() {
+        const currentTheme = htmlEl.getAttribute('data-theme');
+        const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        htmlEl.setAttribute('data-theme', nextTheme);
+        updateIcon(nextTheme === 'dark');
+      });
+
+      // Show header CTA button on larger screens
+      if (window.innerWidth > 640) {
+        const headerCta = document.getElementById('headerCta');
+        if (headerCta) headerCta.style.display = 'inline-flex';
+      }
+    })();
+  </script>
+
+  <!-- Interactive Mouse-Following Green Glow Script -->
+  <script>
+    (function initHeroGlow() {
+      const hero = document.querySelector('.hero-section');
+      const orb = document.querySelector('.hero-glow-orb');
+      if (!hero || !orb) return;
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isTouch = window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
+
+      if (prefersReducedMotion || isTouch) {
+        orb.style.transform = 'translate3d(240px, 180px, 0) scale(1)';
+        orb.style.opacity = '0.75';
+        return;
+      }
+
+      let rect = hero.getBoundingClientRect();
+      let targetX = rect.width * 0.32;
+      let targetY = rect.height * 0.42;
+      let currentX = targetX;
+      let currentY = targetY;
+      let isPressed = false;
+      let targetScale = 1.0;
+      let currentScale = 1.0;
+      let targetOpacity = 0.85;
+      let currentOpacity = 0.85;
+      let idleTimer = null;
+      let isIdle = false;
+
+      function onMouseMove(e) {
+        rect = hero.getBoundingClientRect();
+        targetX = e.clientX - rect.left;
+        targetY = e.clientY - rect.top;
+
+        if (isIdle) {
+          isIdle = false;
+          targetOpacity = isPressed ? 1.2 : 0.85;
+        }
+
+        clearTimeout(idleTimer);
+        idleTimer = setTimeout(() => {
+          isIdle = true;
+          targetOpacity = 0.55;
+        }, 2200);
+      }
+
+      function onMouseDown(e) {
+        if (e.button === 0) {
+          isPressed = true;
+          targetScale = 1.18;
+          targetOpacity = 1.25;
+        }
+      }
+
+      function onMouseUp() {
+        isPressed = false;
+        targetScale = 1.0;
+        targetOpacity = isIdle ? 0.55 : 0.85;
+      }
+
+      function onMouseLeave() {
+        rect = hero.getBoundingClientRect();
+        targetX = rect.width * 0.32;
+        targetY = rect.height * 0.42;
+        targetScale = 1.0;
+        targetOpacity = 0.65;
+        isPressed = false;
+      }
+
+      hero.addEventListener('mousemove', onMouseMove, { passive: true });
+      hero.addEventListener('mousedown', onMouseDown);
+      window.addEventListener('mouseup', onMouseUp);
+      hero.addEventListener('mouseleave', onMouseLeave);
+
+      function loop() {
+        currentX += (targetX - currentX) * 0.085;
+        currentY += (targetY - currentY) * 0.085;
+        currentScale += (targetScale - currentScale) * 0.1;
+        currentOpacity += (targetOpacity - currentOpacity) * 0.1;
+
+        orb.style.transform = 'translate3d(' + currentX.toFixed(1) + 'px, ' + currentY.toFixed(1) + 'px, 0) scale(' + currentScale.toFixed(3) + ')';
+        orb.style.opacity = currentOpacity.toFixed(3);
+
+        requestAnimationFrame(loop);
+      }
+
+      requestAnimationFrame(loop);
+
+      window.addEventListener('resize', () => {
+        rect = hero.getBoundingClientRect();
+      }, { passive: true });
+    })();
+  </script>
+
+</body>
+</html>
