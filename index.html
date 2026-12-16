@@ -3268,7 +3268,7 @@
           const payload = {
             source: 'Hero Lead Form',
             name: document.getElementById('hero-name').value.trim(),
-            phone: document.getElementById('hero-phone').value.trim(),
+            phone: (function(p){ return /^[+=@-]/.test(p) ? "'" + p : p; })(document.getElementById('hero-phone').value.trim()),
             email: '',
             service: serviceSelect.options[serviceSelect.selectedIndex].text,
             notes: ''
