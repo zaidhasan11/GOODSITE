@@ -310,22 +310,25 @@
 
     /* Hero Section with Split 2-Column Grid */
     .hero-section {
-      padding: clamp(40px, 6vw, 76px) 0 clamp(48px, 7vw, 84px);
+      padding: clamp(20px, 3vw, 36px) 0 clamp(40px, 5vw, 64px);
     }
 
     .hero-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 36px;
-      align-items: center;
+      gap: 32px;
+      align-items: start;
       text-align: left;
-      margin-bottom: clamp(36px, 5vw, 56px);
+      margin-bottom: clamp(32px, 4.5vw, 48px);
     }
 
     @media (min-width: 960px) {
       .hero-grid {
-        grid-template-columns: 1.15fr 0.85fr;
-        gap: 48px;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 40px;
+      }
+      .hero-content {
+        padding-top: 24px;
       }
     }
 
@@ -388,7 +391,7 @@
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: clamp(20px, 3.5vw, 32px);
+      padding: clamp(18px, 2.5vw, 24px);
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
       position: relative;
     }
@@ -417,16 +420,23 @@
     }
 
     .hero-lead-header p {
-      font-size: 0.85rem;
+      font-size: 0.825rem;
       color: var(--muted);
-      margin-bottom: 18px;
-      line-height: 1.5;
+      margin-bottom: 14px;
+      line-height: 1.45;
     }
 
     .hero-lead-form {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 10px;
+    }
+
+    .hero-lead-form .form-group input,
+    .hero-lead-form .form-group select,
+    .hero-lead-form .form-group textarea {
+      padding: 9px 12px;
+      font-size: 0.875rem;
     }
 
     .hero-submit-btn {
@@ -1659,7 +1669,7 @@
     .pkg-check-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 6px;
       margin-top: 2px;
     }
 
@@ -1673,12 +1683,12 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 8px 10px;
+      padding: 6px 9px;
       background: var(--bg);
       border: 1px solid var(--line);
       border-radius: var(--radius-sm);
       cursor: pointer;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       color: var(--ink);
       transition: border-color 0.15s ease, background-color 0.15s ease;
@@ -1872,7 +1882,7 @@
 
               <div class="form-group">
                 <label for="hero-notes">Project Scope &amp; Notes</label>
-                <textarea id="hero-notes" rows="3" placeholder="Briefly describe your requirements, reference websites, or target launch date..."></textarea>
+                <textarea id="hero-notes" rows="2" placeholder="Briefly describe your requirements, reference websites, or target launch date..."></textarea>
               </div>
 
               <button type="submit" class="btn btn-primary hero-submit-btn">
