@@ -2116,5 +2116,127 @@
   </script>
 
 
+
+  <!-- Analytics Tracking, Pricing Auto-Select, Privacy Modal & 14-Col Google Sheets Integration -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function trackEvent(eventName, params) {
+      var payload = Object.assign({ event: eventName }, params || {});
+      window.dataLayer.push(payload);
+      console.log('[GoodSites Track]', eventName, params || {});
+
+      // GA4 placeholder (uncomment once GA4 measurement ID is added):
+      // if (typeof gtag === 'function') { gtag('event', eventName, params || {}); }
+
+      // Meta Pixel placeholder (uncomment once Meta Pixel ID is added):
+      // if (typeof fbq === 'function') { fbq('trackCustom', eventName, params || {}); }
+    }
+
+    function selectPricingService(serviceName) {
+      var selectEl = document.getElementById('enquiry-service');
+      if (selectEl) {
+        selectEl.value = serviceName;
+      }
+    }
+
+    function openPrivacyModal(e) {
+      if (e) e.preventDefault();
+      var modal = document.getElementById('privacyModal');
+      if (modal) {
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closePrivacyModal() {
+      var modal = document.getElementById('privacyModal');
+      if (modal) {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closePrivacyModal();
+    });
+
+    (function initGoogleSheetsEnquiryForm() {
+      const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwwm42LMyRY2lzMG7OmstezrK9gnr5qrf47VLTfQvHiKoOk0I_ZPMBh4N2BCYURNv_DCg/exec';
+
+      function escapeSheetFormula(val) {
+        return /^[+=@-]/.test(val) ? "'" + val : val;
+      }
+
+      function generateLeadId() {
+        var now = new Date();
+        var y = now.getFullYear();
+        var m = String(now.getMonth() + 1).padStart(2, '0');
+        var d = String(now.getDate()).padStart(2, '0');
+        var rand = Math.floor(1000 + Math.random() * 9000);
+        return 'GS-' + y + m + d + '-' + rand;
+      }
+
+      const formEl = document.getElementById('contactLeadForm');
+      const statusEl = document.getElementById('contactFormStatus');
+      if (!formEl) return;
+
+      formEl.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const submitBtn = formEl.querySelector('button[type="submit"]');
+        const originalBtnHtml = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.style.opacity = '0.75';
+        submitBtn.textContent = 'Sending...';
+        statusEl.className = 'form-status';
+        statusEl.textContent = '';
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const serviceVal = document.getElementById('enquiry-service').value;
+        const budgetVal = document.getElementById('enquiry-budget').value || 'Not Sure Yet';
+
+        const payload = {
+          submissionDate: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
+          leadId: generateLeadId(),
+          name: document.getElementById('enquiry-name').value.trim(),
+          phone: escapeSheetFormula(document.getElementById('enquiry-phone').value.trim()),
+          email: document.getElementById('enquiry-email').value.trim(),
+          business: document.getElementById('enquiry-business').value.trim(),
+          service: serviceVal,
+          budget: budgetVal,
+          leadSource: urlParams.get('utm_source') || 'Direct Website',
+          campaign: urlParams.get('utm_campaign') || 'Organic',
+          leadStatus: 'New',
+          followUpDate: '',
+          appointment: '',
+          finalOutcome: ''
+        };
+
+        try {
+          await fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+
+          trackEvent('lead_form_submit', { service: serviceVal, budget: budgetVal });
+
+          statusEl.className = 'form-status success';
+          statusEl.textContent = 'Thank you! Your enquiry (' + payload.leadId + ') has been received. Our team will contact you within 1 working day.';
+          formEl.reset();
+        } catch (err) {
+          console.error('Submission error:', err);
+          statusEl.className = 'form-status error';
+          statusEl.textContent = 'Could not submit right now. Please WhatsApp us at +91 9718392257 or email hello@goodsites.in.';
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.style.opacity = '1';
+          submitBtn.innerHTML = originalBtnHtml;
+        }
+      });
+    })();
+  </script>
+
 </body>
 </html>
