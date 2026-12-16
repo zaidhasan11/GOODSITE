@@ -1643,6 +1643,67 @@
     }
 
 
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 520px) {
+      .form-row-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .pkg-check-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    @media (max-width: 380px) {
+      .pkg-check-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pkg-check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+      user-select: none;
+    }
+
+    .pkg-check-item:hover {
+      border-color: var(--accent);
+    }
+
+    .pkg-check-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      padding: 0;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .pkg-check-item:has(input:checked) {
+      border-color: var(--accent);
+      background: var(--accent-glow);
+    }
+
     .form-status {
       display: none;
       padding: 12px 14px;
@@ -1747,28 +1808,75 @@
 
             <form class="hero-lead-form" id="heroLeadForm">
               <div class="form-group">
-                <label for="hero-name">Your Name / Business</label>
-                <input type="text" id="hero-name" required placeholder="e.g. Rahul Sharma (FinTech Corp)">
+                <label for="hero-name">Your Name / Company Name</label>
+                <input type="text" id="hero-name" required placeholder="e.g. Rahul Sharma (FinTech Innovations)">
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="hero-phone">Mobile Number</label>
+                  <input type="tel" id="hero-phone" required placeholder="+91 98765 43210">
+                </div>
+
+                <div class="form-group">
+                  <label for="hero-email">Email</label>
+                  <input type="email" id="hero-email" required placeholder="name@company.com">
+                </div>
               </div>
 
               <div class="form-group">
-                <label for="hero-phone">Phone / WhatsApp</label>
-                <input type="tel" id="hero-phone" required placeholder="+91 98765 43210">
+                <label>Interested Packages (Select multiple)</label>
+                <div class="pkg-check-grid">
+                  <label class="pkg-check-item">
+                    <input type="checkbox" name="services" value="Web Development">
+                    <span>Web Development</span>
+                  </label>
+                  <label class="pkg-check-item">
+                    <input type="checkbox" name="services" value="Ecommerce Store">
+                    <span>Ecommerce Store</span>
+                  </label>
+                  <label class="pkg-check-item">
+                    <input type="checkbox" name="services" value="Website Changes & Fixes">
+                    <span>Website Changes & Fixes</span>
+                  </label>
+                  <label class="pkg-check-item">
+                    <input type="checkbox" name="services" value="Google SEO">
+                    <span>Google SEO</span>
+                  </label>
+                  <label class="pkg-check-item">
+                    <input type="checkbox" name="services" value="Meta Ads">
+                    <span>Meta Ads</span>
+                  </label>
+                  <label class="pkg-check-item">
+                    <input type="checkbox" name="services" value="Google Ads">
+                    <span>Google Ads</span>
+                  </label>
+                  <label class="pkg-check-item">
+                    <input type="checkbox" name="services" value="Social Media Handling">
+                    <span>Social Media Handling</span>
+                  </label>
+                  <label class="pkg-check-item">
+                    <input type="checkbox" name="services" value="UGC Content">
+                    <span>UGC Content</span>
+                  </label>
+                  <label class="pkg-check-item">
+                    <input type="checkbox" name="services" value="AI Automation">
+                    <span>AI Automation</span>
+                  </label>
+                  <label class="pkg-check-item">
+                    <input type="checkbox" name="services" value="Monthly Care Plan">
+                    <span>Monthly Care Plan</span>
+                  </label>
+                </div>
               </div>
 
               <div class="form-group">
-                <label for="hero-service">Required Service</label>
-                <select id="hero-service">
-                  <option value="business">Business / Brand Website (₹35,000 – ₹60,000)</option>
-                  <option value="starter">Starter Website (₹15,000 – ₹25,000)</option>
-                  <option value="ecommerce">Ecommerce Website (₹60,000 – ₹1,50,000)</option>
-                  <option value="changes">Website Changes & Speed Fixes (₹500 – ₹1,000/hr)</option>
-                  <option value="automation">AI Automation & Chatbots (from ₹20,000)</option>
-                </select>
+                <label for="hero-notes">Project Scope &amp; Notes</label>
+                <textarea id="hero-notes" rows="3" placeholder="Briefly describe your requirements, reference websites, or target launch date..."></textarea>
               </div>
 
               <button type="submit" class="btn btn-primary hero-submit-btn">
-                <span>Book a Call</span>
+                <span>Send My Enquiry</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
               </button>
 
@@ -2337,37 +2445,85 @@
           </div>
 
           <form class="contact-form" id="contactLeadForm">
-            <div class="form-group">
-              <label for="name">Your Name / Company Name</label>
-              <input type="text" id="name" required placeholder="e.g. Rahul Sharma (FinTech Innovations)">
-            </div>
+              <div class="form-group">
+                <label for="contact-name">Your Name / Company Name</label>
+                <input type="text" id="contact-name" required placeholder="e.g. Rahul Sharma (FinTech Innovations)">
+              </div>
 
-            <div class="form-group">
-              <label for="email">Business Email Address</label>
-              <input type="email" id="email" required placeholder="name@company.com">
-            </div>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="contact-phone">Mobile Number</label>
+                  <input type="tel" id="contact-phone" required placeholder="+91 98765 43210">
+                </div>
 
-            <div class="form-group">
-              <label for="package">Interested Package</label>
-              <select id="package">
-                <option value="business">Business / Brand Website (₹35,000 – ₹60,000)</option>
-                <option value="starter">Starter Website (₹15,000 – ₹25,000)</option>
-                <option value="ecommerce">Ecommerce Website (₹60,000 – ₹1,50,000)</option>
-                <option value="changes">Website Changes & Speed Fixes (₹500 – ₹1,000/hr)</option>
-                <option value="automation">AI Automation & Chatbots (from ₹20,000)</option>
-                <option value="care">Monthly Care Plan (₹2,000 – ₹8,000/mo)</option>
-              </select>
-            </div>
+                <div class="form-group">
+                  <label for="contact-email">Email</label>
+                  <input type="email" id="contact-email" required placeholder="name@company.com">
+                </div>
+              </div>
 
-            <div class="form-group">
-              <label for="notes">Project Scope & Notes</label>
-              <textarea id="notes" rows="4" placeholder="Briefly describe your requirements, reference websites, or target launch date..."></textarea>
-            </div>
+              <div class="form-group">
+                <label>Interested Packages (Select multiple)</label>
+                <div class="pkg-check-grid">
+                  <label class="pkg-check-item">
+                    <input type="checkbox" name="services" value="Web Development">
+                    <span>Web Development</span>
+                  </label>
+                  <label class="pkg-check-item">
+                    <input type="checkbox" name="services" value="Ecommerce Store">
+                    <span>Ecommerce Store</span>
+                  </label>
+                  <label class="pkg-check-item">
+                    <input type="checkbox" name="services" value="Website Changes & Fixes">
+                    <span>Website Changes & Fixes</span>
+                  </label>
+                  <label class="pkg-check-item">
+                    <input type="checkbox" name="services" value="Google SEO">
+                    <span>Google SEO</span>
+                  </label>
+                  <label class="pkg-check-item">
+                    <input type="checkbox" name="services" value="Meta Ads">
+                    <span>Meta Ads</span>
+                  </label>
+                  <label class="pkg-check-item">
+                    <input type="checkbox" name="services" value="Google Ads">
+                    <span>Google Ads</span>
+                  </label>
+                  <label class="pkg-check-item">
+                    <input type="checkbox" name="services" value="Social Media Handling">
+                    <span>Social Media Handling</span>
+                  </label>
+                  <label class="pkg-check-item">
+                    <input type="checkbox" name="services" value="UGC Content">
+                    <span>UGC Content</span>
+                  </label>
+                  <label class="pkg-check-item">
+                    <input type="checkbox" name="services" value="AI Automation">
+                    <span>AI Automation</span>
+                  </label>
+                  <label class="pkg-check-item">
+                    <input type="checkbox" name="services" value="Monthly Care Plan">
+                    <span>Monthly Care Plan</span>
+                  </label>
+                </div>
+              </div>
 
-            <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 12px;">
-              Request Detailed Proposal
-            </button>
-            <div id="contactFormStatus" class="form-status" role="status" aria-live="polite"></div>
+              <div class="form-group">
+                <label for="contact-notes">Project Scope &amp; Notes</label>
+                <textarea id="contact-notes" rows="3" placeholder="Briefly describe your requirements, reference websites, or target launch date..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary hero-submit-btn">
+                <span>Send My Enquiry</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </button>
+
+              <div id="contactFormStatus" class="form-status" role="status" aria-live="polite"></div>
+
+              <div class="hero-form-micro">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                <span>Zero spam. Direct call from a senior technical developer in Delhi.</span>
+              </div>
           </form>
         </div>
       </div>
@@ -3223,8 +3379,11 @@
   <!-- Google Sheets Lead Capture Integration -->
   <script>
     (function initGoogleSheetsForms() {
-      // Paste your deployed Google Apps Script Web App URL below:
       const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwwm42LMyRY2lzMG7OmstezrK9gnr5qrf47VLTfQvHiKoOk0I_ZPMBh4N2BCYURNv_DCg/exec';
+
+      function escapeSheetFormula(val) {
+        return /^[+=@-]/.test(val) ? "'" + val : val;
+      }
 
       async function submitToGoogleSheets(payload, formEl, submitBtn, statusEl) {
         const originalBtnHtml = submitBtn.innerHTML;
@@ -3235,19 +3394,15 @@
         statusEl.textContent = '';
 
         try {
-          if (GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL !== 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL') {
-            await fetch(GOOGLE_SCRIPT_URL, {
-              method: 'POST',
-              mode: 'no-cors',
-              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-              body: JSON.stringify(payload)
-            });
-          } else {
-            console.warn('Google Sheets Web App URL is not set yet. Payload:', payload);
-          }
+          await fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
 
           statusEl.className = 'form-status success';
-          statusEl.textContent = 'Thank you! Your request has been received. Our team will contact you within 1 working day.';
+          statusEl.textContent = 'Thank you! Your enquiry has been received. Our team will contact you within 1 working day.';
           formEl.reset();
         } catch (err) {
           console.error('Submission error:', err);
@@ -3260,49 +3415,35 @@
         }
       }
 
-      const heroForm = document.getElementById('heroLeadForm');
-      if (heroForm) {
-        heroForm.addEventListener('submit', function(e) {
+      function wireForm(formId, prefix, sourceLabel) {
+        const formEl = document.getElementById(formId);
+        if (!formEl) return;
+
+        formEl.addEventListener('submit', function(e) {
           e.preventDefault();
-          const serviceSelect = document.getElementById('hero-service');
+          const checked = Array.from(formEl.querySelectorAll('input[name="services"]:checked'))
+            .map((cb) => cb.value);
+
           const payload = {
-            source: 'Hero Lead Form',
-            name: document.getElementById('hero-name').value.trim(),
-            phone: (function(p){ return /^[+=@-]/.test(p) ? "'" + p : p; })(document.getElementById('hero-phone').value.trim()),
-            email: '',
-            service: serviceSelect.options[serviceSelect.selectedIndex].text,
-            notes: ''
+            source: sourceLabel,
+            name: document.getElementById(prefix + '-name').value.trim(),
+            phone: escapeSheetFormula(document.getElementById(prefix + '-phone').value.trim()),
+            email: document.getElementById(prefix + '-email').value.trim(),
+            service: checked.length ? checked.join(', ') : 'Not specified',
+            notes: document.getElementById(prefix + '-notes').value.trim()
           };
+
           submitToGoogleSheets(
             payload,
-            heroForm,
-            heroForm.querySelector('button[type="submit"]'),
-            document.getElementById('heroFormStatus')
+            formEl,
+            formEl.querySelector('button[type="submit"]'),
+            document.getElementById(prefix + 'FormStatus')
           );
         });
       }
 
-      const contactForm = document.getElementById('contactLeadForm');
-      if (contactForm) {
-        contactForm.addEventListener('submit', function(e) {
-          e.preventDefault();
-          const pkgSelect = document.getElementById('package');
-          const payload = {
-            source: 'Contact Form',
-            name: document.getElementById('name').value.trim(),
-            phone: '',
-            email: document.getElementById('email').value.trim(),
-            service: pkgSelect.options[pkgSelect.selectedIndex].text,
-            notes: document.getElementById('notes').value.trim()
-          };
-          submitToGoogleSheets(
-            payload,
-            contactForm,
-            contactForm.querySelector('button[type="submit"]'),
-            document.getElementById('contactFormStatus')
-          );
-        });
-      }
+      wireForm('heroLeadForm', 'hero', 'Hero Lead Form');
+      wireForm('contactLeadForm', 'contact', 'Contact Form');
     })();
   </script>
 
