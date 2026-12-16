@@ -992,6 +992,678 @@
         font-size: 1.2rem;
       }
     }
+
+    /* ========================================================
+       WORK SECTION & INTERACTIVE DEMO STYLES
+       ======================================================== */
+    .work-section {
+      padding: 100px 0;
+      position: relative;
+      background: radial-gradient(circle at 50% 0%, rgba(0, 210, 157, 0.04) 0%, transparent 60%);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 32px;
+      margin-top: 48px;
+    }
+
+    @media (max-width: 768px) {
+      .work-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+    }
+
+    .work-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease;
+      position: relative;
+    }
+
+    .work-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.45);
+      border-color: var(--accent);
+    }
+
+    .work-thumb-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: var(--surface-elevated);
+      cursor: pointer;
+    }
+
+    .work-thumb-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease;
+    }
+
+    .work-card:hover .work-thumb-img {
+      transform: scale(1.07);
+    }
+
+    .work-thumb-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(12, 15, 20, 0.2) 0%, rgba(12, 15, 20, 0.75) 100%);
+      opacity: 0.6;
+      transition: opacity 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .work-card:hover .work-thumb-overlay {
+      opacity: 0.85;
+    }
+
+    .work-overlay-pill {
+      background: #facc15;
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 10px 20px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(250, 204, 21, 0.4);
+      transform: translateY(12px) scale(0.95);
+      opacity: 0;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .work-card:hover .work-overlay-pill {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    .work-top-badges {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .concept-tag {
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(8px);
+      color: #f8fafc;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .device-pills {
+      display: flex;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(8px);
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
+    }
+
+    .work-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .work-industry-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+
+    .badge-fashion { color: #d4a373; }
+    .badge-saas { color: #818cf8; }
+    .badge-dining { color: #fbbf24; }
+    .badge-estate { color: #38bdf8; }
+    .badge-industrial { color: #fb923c; }
+    .badge-fintech { color: #34d399; }
+
+    .work-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .work-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+
+    .work-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .btn-launch-demo {
+      background: var(--surface-elevated);
+      color: var(--ink);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .btn-launch-demo:hover {
+      background: var(--accent);
+      color: #0c0f14;
+      border-color: var(--accent);
+    }
+
+    .btn-view-scene {
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+
+    .btn-view-scene:hover {
+      color: var(--ink);
+    }
+
+    /* ========================================================
+       DEMO MODAL VIEWER
+       ======================================================== */
+    .demo-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 12, 18, 0.88);
+      backdrop-filter: blur(12px);
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      padding: 20px;
+    }
+
+    .demo-modal-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .demo-modal-window {
+      background: #0f172a;
+      width: 100%;
+      max-width: 1240px;
+      height: 90vh;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: scale(0.96) translateY(16px);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .demo-modal-backdrop.active .demo-modal-window {
+      transform: scale(1) translateY(0);
+    }
+
+    .demo-modal-header {
+      background: #1e293b;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      gap: 16px;
+    }
+
+    .demo-header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .demo-traffic-lights {
+      display: flex;
+      gap: 7px;
+    }
+
+    .demo-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+    .demo-dot-red { background: #ef4444; }
+    .demo-dot-yellow { background: #f59e0b; }
+    .demo-dot-green { background: #10b981; }
+
+    .demo-url-bar {
+      background: #0f172a;
+      color: #94a3b8;
+      font-size: 0.82rem;
+      padding: 6px 16px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: monospace;
+      min-width: 260px;
+    }
+
+    .demo-viewport-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #0f172a;
+      padding: 4px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .vp-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .vp-btn.active, .vp-btn:hover {
+      background: #334155;
+      color: #f8fafc;
+    }
+
+    .demo-close-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .demo-close-btn:hover {
+      background: #ef4444;
+      color: #ffffff;
+    }
+
+    .demo-viewport-stage {
+      flex-grow: 1;
+      background: #090d16;
+      display: flex;
+      justify-content: center;
+      overflow-y: auto;
+      padding: 0;
+      position: relative;
+    }
+
+    .demo-frame-container {
+      width: 100%;
+      height: 100%;
+      background: #ffffff;
+      transition: max-width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow-y: auto;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .demo-frame-container.viewport-desktop { max-width: 100%; }
+    .demo-frame-container.viewport-tablet { max-width: 768px; }
+    .demo-frame-container.viewport-mobile { max-width: 390px; }
+
+    /* ========================================================
+       THEMED DEMO SCENE STYLES (INSIDE MODAL)
+       ======================================================== */
+    /* 1. THREAD & TONE */
+    .scene-thread {
+      background: #faf8f5;
+      color: #231f20;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, serif;
+      min-height: 100%;
+      padding: 32px;
+    }
+    .scene-thread .brand-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e7dfd5;
+      padding-bottom: 20px;
+      margin-bottom: 32px;
+    }
+    .scene-thread .brand-name {
+      font-family: Georgia, serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.05em;
+      font-weight: 500;
+    }
+    .scene-thread .product-hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+    }
+    @media (max-width: 700px) {
+      .scene-thread .product-hero { grid-template-columns: 1fr; }
+    }
+    .scene-thread .img-frame {
+      border-radius: 12px;
+      overflow: hidden;
+      background: #e8e2d5;
+      aspect-ratio: 4 / 3;
+    }
+    .scene-thread .img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .scene-thread .swatch-row {
+      display: flex;
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .scene-thread .swatch {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .scene-thread .swatch.selected {
+      border-color: #231f20;
+      transform: scale(1.15);
+    }
+    .scene-thread .btn-buy {
+      background: #231f20;
+      color: #ffffff;
+      padding: 14px 28px;
+      border-radius: 6px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 20px;
+      width: 100%;
+      transition: background 0.2s;
+    }
+    .scene-thread .btn-buy:hover { background: #4a4542; }
+
+    /* 2. PLOTLINE */
+    .scene-plotline {
+      background: #090d16;
+      color: #f1f5f9;
+      font-family: system-ui, sans-serif;
+      min-height: 100%;
+      padding: 32px;
+    }
+    .scene-plotline .board-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 18px;
+    }
+    .scene-plotline .kanban-cols {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 768px) {
+      .scene-plotline .kanban-cols { grid-template-columns: 1fr; }
+    }
+    .scene-plotline .k-col {
+      background: #111827;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .scene-plotline .k-card {
+      background: #1f2937;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      padding: 14px;
+      margin-top: 12px;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .scene-plotline .k-card:hover {
+      transform: translateY(-2px);
+      border-color: #6366f1;
+    }
+    .scene-plotline .k-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    /* 3. SAFFRON TABLE */
+    .scene-saffron {
+      background: #0d0b0a;
+      color: #f5f2eb;
+      font-family: Georgia, serif;
+      min-height: 100%;
+      padding: 36px;
+    }
+    .scene-saffron .table-header {
+      text-align: center;
+      margin-bottom: 36px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+      padding-bottom: 24px;
+    }
+    .scene-saffron .gold-title {
+      font-size: 2.2rem;
+      color: #d4af37;
+      letter-spacing: 0.08em;
+    }
+    .scene-saffron .menu-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .scene-saffron .menu-tab-btn {
+      background: transparent;
+      color: #a8a29e;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      padding: 8px 20px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-family: sans-serif;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+    }
+    .scene-saffron .menu-tab-btn.active {
+      background: #d4af37;
+      color: #0d0b0a;
+      font-weight: 600;
+    }
+    .scene-saffron .course-item {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
+      padding: 14px 0;
+    }
+
+    /* 4. LAKEVIEW RESIDENCES */
+    .scene-lakeview {
+      background: #0c131d;
+      color: #f8fafc;
+      font-family: system-ui, sans-serif;
+      min-height: 100%;
+      padding: 32px;
+    }
+    .scene-lakeview .estate-hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+    }
+    @media (max-width: 768px) {
+      .scene-lakeview .estate-hero { grid-template-columns: 1fr; }
+    }
+    .scene-lakeview .plan-card {
+      background: #16202f;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .scene-lakeview .spec-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 20px 0;
+    }
+    .scene-lakeview .spec-item {
+      background: #0f172a;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* 5. MERIDIAN WORKS */
+    .scene-meridian {
+      background: #111418;
+      color: #e2e8f0;
+      font-family: system-ui, sans-serif;
+      min-height: 100%;
+      padding: 32px;
+    }
+    .scene-meridian .calc-box {
+      background: #1a2027;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 12px;
+      padding: 24px;
+      margin-top: 24px;
+    }
+    .scene-meridian .tool-slider {
+      width: 100%;
+      margin: 16px 0;
+      accent-color: #f59e0b;
+    }
+    .scene-meridian .stat-badge {
+      background: rgba(245, 158, 11, 0.12);
+      color: #f59e0b;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-family: monospace;
+    }
+
+    /* 6. LEDGERLY */
+    .scene-ledgerly {
+      background: #070a11;
+      color: #f1f5f9;
+      font-family: system-ui, sans-serif;
+      min-height: 100%;
+      padding: 32px;
+    }
+    .scene-ledgerly .fx-card {
+      background: #0d1527;
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: 12px;
+      padding: 24px;
+      margin-top: 24px;
+    }
+    .scene-ledgerly .tx-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    .scene-ledgerly .tx-table th, .scene-ledgerly .tx-table td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.88rem;
+    }
+    .scene-ledgerly .tag-success {
+      color: #10b981;
+      font-weight: 600;
+    }
+
+
+    .form-status {
+      display: none;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1.45;
+      margin-top: 4px;
+    }
+    .form-status.success {
+      display: block;
+      background: rgba(0, 210, 157, 0.14);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+    }
+    .form-status.error {
+      display: block;
+      background: rgba(248, 113, 113, 0.14);
+      border: 1px solid var(--danger);
+      color: var(--danger);
+    }
   </style>
 </head>
 <body>
@@ -1008,6 +1680,8 @@
         <ul class="nav-links">
           <li><a href="#">Home</a></li>
           <li><a href="#services">Services</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#work">Work</a></li>
           <li><a href="#why">Why Us</a></li>
           <li><a href="#pricing">Pricing</a></li>
           <li><a href="#contact">Contact</a></li>
@@ -1071,7 +1745,7 @@
               <p>Share your requirement to receive a scoped estimate and timeline within 1 working day.</p>
             </div>
 
-            <form class="hero-lead-form" onsubmit="event.preventDefault(); alert('Thank you! Your quote request has been received. Our team will contact you within 1 business day.');">
+            <form class="hero-lead-form" id="heroLeadForm">
               <div class="form-group">
                 <label for="hero-name">Your Name / Business</label>
                 <input type="text" id="hero-name" required placeholder="e.g. Rahul Sharma (FinTech Corp)">
@@ -1097,6 +1771,8 @@
                 <span>Book a Call</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
               </button>
+
+              <div id="heroFormStatus" class="form-status" role="status" aria-live="polite"></div>
 
               <div class="hero-form-micro">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
@@ -1229,6 +1905,224 @@
               <strong>You Receive:</strong> On-page SEO, keyword targeting, Google Business profile setup, and search sitemap.
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Concept Portfolios & Live Prototypes (Work Across 6 Industries) -->
+    <section id="work" class="work-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Interactive Proof of Craft</div>
+          <h2>Demo Projects Across Six Industries</h2>
+          <p>Every concept project features tailored HTML architecture, custom color palettes, industry-specific interactions, and dedicated visual thumbnails.</p>
+        </div>
+
+        <div class="work-grid">
+          <!-- 1. Thread & Tone -->
+          <article class="work-card" data-slug="thread-and-tone">
+            <div class="work-thumb-wrapper" onclick="openDemo('thread-and-tone')" title="Click to launch Thread & Tone interactive demo">
+              <div class="work-top-badges">
+                <span class="concept-tag">Concept Project</span>
+                <div class="device-pills" title="Simulated Desktop and Mobile views">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+                </div>
+              </div>
+              <img src="thumbnails/thread-and-tone.jpg" alt="Thread & Tone artisanal linen and minimalist apparel brand thumbnail" class="work-thumb-img" loading="lazy" width="800" height="500">
+              <div class="work-thumb-overlay">
+                <span class="work-overlay-pill">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8" fill="currentColor"></polygon></svg>
+                  Launch Demo
+                </span>
+              </div>
+            </div>
+            <div class="work-body">
+              <span class="work-industry-badge badge-fashion">E-Commerce &middot; Apparel &amp; Fashion</span>
+              <h3 class="work-title">Thread &amp; Tone</h3>
+              <p class="work-desc">Artisanal linen and organic apparel catalog with interactive lookbook swatches, live currency toggle (INR/USD), and dynamic cart drawer.</p>
+              <div class="work-actions">
+                <button type="button" class="btn-launch-demo" onclick="openDemo('thread-and-tone')">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3" fill="currentColor"></polygon></svg>
+                  Launch Live Demo
+                </button>
+                <button type="button" class="btn-view-scene" onclick="openDemo('thread-and-tone')">
+                  <span>Explore Scene &rarr;</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Plotline -->
+          <article class="work-card" data-slug="plotline">
+            <div class="work-thumb-wrapper" onclick="openDemo('plotline')" title="Click to launch Plotline interactive demo">
+              <div class="work-top-badges">
+                <span class="concept-tag">Concept Project</span>
+                <div class="device-pills" title="Simulated Desktop and Mobile views">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+                </div>
+              </div>
+              <img src="thumbnails/plotline.jpg" alt="Plotline developer project tracking and sprint burndown dashboard thumbnail" class="work-thumb-img" loading="lazy" width="800" height="500">
+              <div class="work-thumb-overlay">
+                <span class="work-overlay-pill">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8" fill="currentColor"></polygon></svg>
+                  Launch Demo
+                </span>
+              </div>
+            </div>
+            <div class="work-body">
+              <span class="work-industry-badge badge-saas">SaaS &middot; Developer Productivity</span>
+              <h3 class="work-title">Plotline</h3>
+              <p class="work-desc">Engineering velocity command center with interactive Kanban column card progression, real-time sprint burndown calculations, and deploy simulator.</p>
+              <div class="work-actions">
+                <button type="button" class="btn-launch-demo" onclick="openDemo('plotline')">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3" fill="currentColor"></polygon></svg>
+                  Launch Live Demo
+                </button>
+                <button type="button" class="btn-view-scene" onclick="openDemo('plotline')">
+                  <span>Explore Scene &rarr;</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Saffron Table -->
+          <article class="work-card" data-slug="saffron-table">
+            <div class="work-thumb-wrapper" onclick="openDemo('saffron-table')" title="Click to launch Saffron Table interactive demo">
+              <div class="work-top-badges">
+                <span class="concept-tag">Concept Project</span>
+                <div class="device-pills" title="Simulated Desktop and Mobile views">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+                </div>
+              </div>
+              <img src="thumbnails/saffron-table.jpg" alt="Saffron Table contemporary Indian fine dining reservation thumbnail" class="work-thumb-img" loading="lazy" width="800" height="500">
+              <div class="work-thumb-overlay">
+                <span class="work-overlay-pill">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8" fill="currentColor"></polygon></svg>
+                  Launch Demo
+                </span>
+              </div>
+            </div>
+            <div class="work-body">
+              <span class="work-industry-badge badge-dining">Hospitality &middot; Fine Dining</span>
+              <h3 class="work-title">Saffron Table</h3>
+              <p class="work-desc">Contemporary Indian haute cuisine experience featuring interactive multi-course degustation cards, sommelier pairings, and live table booking engine.</p>
+              <div class="work-actions">
+                <button type="button" class="btn-launch-demo" onclick="openDemo('saffron-table')">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3" fill="currentColor"></polygon></svg>
+                  Launch Live Demo
+                </button>
+                <button type="button" class="btn-view-scene" onclick="openDemo('saffron-table')">
+                  <span>Explore Scene &rarr;</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Lakeview Residences -->
+          <article class="work-card" data-slug="lakeview-residences">
+            <div class="work-thumb-wrapper" onclick="openDemo('lakeview-residences')" title="Click to launch Lakeview Residences interactive demo">
+              <div class="work-top-badges">
+                <span class="concept-tag">Concept Project</span>
+                <div class="device-pills" title="Simulated Desktop and Mobile views">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+                </div>
+              </div>
+              <img src="thumbnails/lakeview-residences.jpg" alt="Lakeview Residences luxury waterfront architectural estate thumbnail" class="work-thumb-img" loading="lazy" width="800" height="500">
+              <div class="work-thumb-overlay">
+                <span class="work-overlay-pill">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8" fill="currentColor"></polygon></svg>
+                  Launch Demo
+                </span>
+              </div>
+            </div>
+            <div class="work-body">
+              <span class="work-industry-badge badge-estate">Real Estate &middot; Luxury Architecture</span>
+              <h3 class="work-title">Lakeview Residences</h3>
+              <p class="work-desc">Bespoke waterfront villas and penthouses with interactive multi-floor architectural blueprint switchers, specification breakdowns, and private tour booking.</p>
+              <div class="work-actions">
+                <button type="button" class="btn-launch-demo" onclick="openDemo('lakeview-residences')">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3" fill="currentColor"></polygon></svg>
+                  Launch Live Demo
+                </button>
+                <button type="button" class="btn-view-scene" onclick="openDemo('lakeview-residences')">
+                  <span>Explore Scene &rarr;</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. Meridian Works -->
+          <article class="work-card" data-slug="meridian-works">
+            <div class="work-thumb-wrapper" onclick="openDemo('meridian-works')" title="Click to launch Meridian Works interactive demo">
+              <div class="work-top-badges">
+                <span class="concept-tag">Concept Project</span>
+                <div class="device-pills" title="Simulated Desktop and Mobile views">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+                </div>
+              </div>
+              <img src="thumbnails/meridian-works.jpg" alt="Meridian Works precision 5-axis CNC machining catalog thumbnail" class="work-thumb-img" loading="lazy" width="800" height="500">
+              <div class="work-thumb-overlay">
+                <span class="work-overlay-pill">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8" fill="currentColor"></polygon></svg>
+                  Launch Demo
+                </span>
+              </div>
+            </div>
+            <div class="work-body">
+              <span class="work-industry-badge badge-industrial">Manufacturing &middot; Industrial Precision</span>
+              <h3 class="work-title">Meridian Works</h3>
+              <p class="work-desc">ISO 9001 certified CNC manufacturing portal with interactive alloy material selector, tolerance precision calculator (&plusmn;0.005mm), and instant RFQ pricing estimator.</p>
+              <div class="work-actions">
+                <button type="button" class="btn-launch-demo" onclick="openDemo('meridian-works')">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3" fill="currentColor"></polygon></svg>
+                  Launch Live Demo
+                </button>
+                <button type="button" class="btn-view-scene" onclick="openDemo('meridian-works')">
+                  <span>Explore Scene &rarr;</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. Ledgerly -->
+          <article class="work-card" data-slug="ledgerly">
+            <div class="work-thumb-wrapper" onclick="openDemo('ledgerly')" title="Click to launch Ledgerly interactive demo">
+              <div class="work-top-badges">
+                <span class="concept-tag">Concept Project</span>
+                <div class="device-pills" title="Simulated Desktop and Mobile views">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+                </div>
+              </div>
+              <img src="thumbnails/ledgerly.jpg" alt="Ledgerly cross-border automated reconciliation treasury terminal thumbnail" class="work-thumb-img" loading="lazy" width="800" height="500">
+              <div class="work-thumb-overlay">
+                <span class="work-overlay-pill">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8" fill="currentColor"></polygon></svg>
+                  Launch Demo
+                </span>
+              </div>
+            </div>
+            <div class="work-body">
+              <span class="work-industry-badge badge-fintech">FinTech &middot; Cross-Border Treasury</span>
+              <h3 class="work-title">Ledgerly</h3>
+              <p class="work-desc">Institutional treasury management with live multi-currency FX converter (USD/EUR/SGD to INR), automated GST reconciliation stream, and live webhook test trigger.</p>
+              <div class="work-actions">
+                <button type="button" class="btn-launch-demo" onclick="openDemo('ledgerly')">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3" fill="currentColor"></polygon></svg>
+                  Launch Live Demo
+                </button>
+                <button type="button" class="btn-view-scene" onclick="openDemo('ledgerly')">
+                  <span>Explore Scene &rarr;</span>
+                </button>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -1442,7 +2336,7 @@
             </div>
           </div>
 
-          <form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you! Your inquiry has been recorded. Our team will contact you within 1 working day.');">
+          <form class="contact-form" id="contactLeadForm">
             <div class="form-group">
               <label for="name">Your Name / Company Name</label>
               <input type="text" id="name" required placeholder="e.g. Rahul Sharma (FinTech Innovations)">
@@ -1473,6 +2367,7 @@
             <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 12px;">
               Request Detailed Proposal
             </button>
+            <div id="contactFormStatus" class="form-status" role="status" aria-live="polite"></div>
           </form>
         </div>
       </div>
@@ -1649,6 +2544,765 @@
       window.addEventListener('resize', () => {
         rect = hero.getBoundingClientRect();
       }, { passive: true });
+    })();
+  </script>
+
+
+  <!-- Interactive Demo Full-Screen Window Modal -->
+  <div id="demoModalBackdrop" class="demo-modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalDemoTitle">
+    <div class="demo-modal-window">
+      <!-- Top Chrome Bar -->
+      <div class="demo-modal-header">
+        <div class="demo-header-left">
+          <div class="demo-traffic-lights" aria-hidden="true">
+            <span class="demo-dot demo-dot-red"></span>
+            <span class="demo-dot demo-dot-yellow"></span>
+            <span class="demo-dot demo-dot-green"></span>
+          </div>
+          <div class="demo-url-bar">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            <span id="demoModalUrl">https://thread-and-tone.goodsites.demo</span>
+          </div>
+        </div>
+
+        <!-- Viewport Switcher -->
+        <div class="demo-viewport-controls">
+          <button type="button" class="vp-btn active" data-vp="desktop" onclick="setDemoViewport('desktop')" title="Desktop View (100%)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+            Desktop
+          </button>
+          <button type="button" class="vp-btn" data-vp="tablet" onclick="setDemoViewport('tablet')" title="Tablet View (768px)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+            Tablet
+          </button>
+          <button type="button" class="vp-btn" data-vp="mobile" onclick="setDemoViewport('mobile')" title="Mobile View (390px)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+            Mobile
+          </button>
+        </div>
+
+        <button type="button" class="demo-close-btn" onclick="closeDemoModal()" aria-label="Close interactive demo modal" title="Close (Esc)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <!-- Frame Stage -->
+      <div class="demo-viewport-stage">
+        <div id="demoFrameContainer" class="demo-frame-container viewport-desktop">
+          <!-- Dynamic scene content injected here -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Project Demos Engine
+    const DEMO_PROJECTS = {
+      'thread-and-tone': {
+        name: 'Thread & Tone',
+        url: 'https://thread-and-tone.goodsites.demo',
+        render: function() {
+          return `
+            <div class="scene-thread">
+              <header class="brand-header">
+                <div>
+                  <div class="brand-name">Thread &amp; Tone</div>
+                  <div style="font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; color: #78716c; margin-top: 4px;">Collection 2026 &middot; Lisbon &amp; New Delhi</div>
+                </div>
+                <div style="display: flex; gap: 16px; align-items: center;">
+                  <select id="ttCurrency" onchange="window.updateTTCurrency(this.value)" style="padding: 6px 12px; border: 1px solid #d6cfc7; border-radius: 6px; background: #fff; font-family: inherit; font-size: 0.85rem; cursor: pointer;">
+                    <option value="INR">INR (₹)</option>
+                    <option value="USD">USD ($)</option>
+                  </select>
+                  <div style="background: #231f20; color: #fff; padding: 6px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;">
+                    Cart (<span id="ttCartCount">0</span>)
+                  </div>
+                </div>
+              </header>
+
+              <div class="product-hero">
+                <div class="img-frame">
+                  <img id="ttProductImg" src="thumbnails/thread-and-tone.jpg" alt="Minimalist linen apparel and bedroom decor">
+                </div>
+                <div style="display: flex; flex-direction: column; justify-content: center;">
+                  <span style="font-size: 0.8rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: #a16207;">100% Organic European Flax</span>
+                  <h1 id="ttProductTitle" style="font-family: Georgia, serif; font-size: 2.1rem; margin: 8px 0 12px; font-weight: 500;">Woven Oatmeal Linen Duvet Set</h1>
+                  <p style="color: #57534e; line-height: 1.6; font-size: 0.95rem;">Pre-washed for cloud-like softness. Naturally temperature-regulating, antimicrobial, and designed to soften with every wash cycle.</p>
+                  
+                  <div style="margin: 20px 0 10px;">
+                    <span style="font-size: 0.85rem; font-weight: 600; color: #231f20;">Colourway: <strong id="ttSwatchName">Oatmeal Neutral</strong></span>
+                    <div class="swatch-row">
+                      <div class="swatch selected" style="background: #d8cab8;" onclick="window.selectTTSwatch('#d8cab8', 'Oatmeal Neutral', 'thumbnails/thread-and-tone.jpg')"></div>
+                      <div class="swatch" style="background: #c48b71;" onclick="window.selectTTSwatch('#c48b71', 'Terracotta Sun', 'thumbnails/thread-and-tone.jpg')"></div>
+                      <div class="swatch" style="background: #525b44;" onclick="window.selectTTSwatch('#525b44', 'Olive Grove', 'thumbnails/thread-and-tone.jpg')"></div>
+                      <div class="swatch" style="background: #2b303a;" onclick="window.selectTTSwatch('#2b303a', 'Midnight Indigo', 'thumbnails/thread-and-tone.jpg')"></div>
+                    </div>
+                  </div>
+
+                  <div style="font-size: 1.5rem; font-weight: 700; margin: 12px 0; color: #1c1917;">
+                    <span id="ttPriceTag">₹8,450</span> <span style="font-size: 0.85rem; font-weight: 400; color: #78716c;">(Free express shipping across India)</span>
+                  </div>
+
+                  <button type="button" class="btn-buy" onclick="window.addTTCart()">
+                    Add to Bag &mdash; Instant Checkout
+                  </button>
+                  <p id="ttToast" style="display: none; color: #15803d; font-size: 0.85rem; font-weight: 600; margin-top: 10px; text-align: center;">✓ Item added to bag! Ready for checkout.</p>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      },
+
+      'plotline': {
+        name: 'Plotline',
+        url: 'https://plotline.dev.goodsites.demo',
+        render: function() {
+          return `
+            <div class="scene-plotline">
+              <div class="board-header">
+                <div>
+                  <h1 style="font-size: 1.5rem; font-weight: 700; display: flex; align-items: center; gap: 10px;">
+                    <span style="background: #6366f1; width: 14px; height: 14px; border-radius: 4px; display: inline-block;"></span>
+                    Plotline &middot; Sprint 42 Velocity
+                  </h1>
+                  <p style="color: #94a3b8; font-size: 0.85rem; margin-top: 4px;">Milestone: v2.4 Multi-tenant Gateway &middot; 82% completed</p>
+                </div>
+                <div style="display: flex; gap: 12px;">
+                  <button type="button" onclick="window.triggerPlotlineDeploy()" style="background: #6366f1; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.85rem;">
+                    Trigger Deploy &rarr;
+                  </button>
+                </div>
+              </div>
+
+              <!-- Kanban Columns -->
+              <div class="kanban-cols">
+                <div class="k-col">
+                  <div style="font-size: 0.82rem; font-weight: 700; text-transform: uppercase; color: #94a3b8; margin-bottom: 12px; display: flex; justify-content: space-between;">
+                    <span>Backlog</span>
+                    <span id="plBacklogCount">2</span>
+                  </div>
+                  <div id="plCard1" class="k-card" onclick="window.movePlotlineCard('plCard1', 'plInProg')">
+                    <span class="k-badge" style="background: rgba(99, 102, 241, 0.2); color: #818cf8;">API / Gateway</span>
+                    <h4 style="font-size: 0.92rem; margin-bottom: 6px;">Websocket heartbeat ping retry limit</h4>
+                    <span style="font-size: 0.75rem; color: #94a3b8;">Click to advance &rarr;</span>
+                  </div>
+                  <div id="plCard2" class="k-card" onclick="window.movePlotlineCard('plCard2', 'plInProg')">
+                    <span class="k-badge" style="background: rgba(245, 158, 11, 0.2); color: #fbbf24;">Perf Optimization</span>
+                    <h4 style="font-size: 0.92rem; margin-bottom: 6px;">Edge KV cold-start caching under 15ms</h4>
+                    <span style="font-size: 0.75rem; color: #94a3b8;">Click to advance &rarr;</span>
+                  </div>
+                </div>
+
+                <div class="k-col">
+                  <div style="font-size: 0.82rem; font-weight: 700; text-transform: uppercase; color: #94a3b8; margin-bottom: 12px; display: flex; justify-content: space-between;">
+                    <span>In Progress</span>
+                    <span id="plInProgCount">1</span>
+                  </div>
+                  <div id="plInProg">
+                    <div id="plCard3" class="k-card" onclick="window.movePlotlineCard('plCard3', 'plDone')">
+                      <span class="k-badge" style="background: rgba(16, 185, 129, 0.2); color: #34d399;">Active PR #104</span>
+                      <h4 style="font-size: 0.92rem; margin-bottom: 6px;">Razorpay webhook signature HMAC verification</h4>
+                      <span style="font-size: 0.75rem; color: #34d399;">Click to mark Done ✓</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="k-col">
+                  <div style="font-size: 0.82rem; font-weight: 700; text-transform: uppercase; color: #94a3b8; margin-bottom: 12px; display: flex; justify-content: space-between;">
+                    <span>Done &middot; Verified</span>
+                    <span id="plDoneCount">3</span>
+                  </div>
+                  <div id="plDone">
+                    <div class="k-card" style="border-left: 3px solid #10b981;">
+                      <span class="k-badge" style="background: rgba(16, 185, 129, 0.15); color: #10b981;">Merged</span>
+                      <h4 style="font-size: 0.92rem; margin-bottom: 6px;">Audit log export with SHA-256 signing</h4>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Terminal Telemetry Banner -->
+              <div style="background: #000; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 14px 20px; margin-top: 24px; font-family: monospace; font-size: 0.82rem; display: flex; justify-content: space-between; align-items: center;">
+                <span id="plDeployStatus" style="color: #10b981;">●  Production Cluster: Healthy (p99 latency: 18.2ms)</span>
+                <span style="color: #64748b;">Region: bom-1 (Mumbai, India)</span>
+              </div>
+            </div>
+          `;
+        }
+      },
+
+      'saffron-table': {
+        name: 'Saffron Table',
+        url: 'https://saffrontable.dining.goodsites.demo',
+        render: function() {
+          return `
+            <div class="scene-saffron">
+              <div class="table-header">
+                <span style="font-family: sans-serif; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.2em; color: #d4af37;">Michelin Guide Selection 2026</span>
+                <h1 class="gold-title">SAFFRON TABLE</h1>
+                <p style="font-style: italic; color: #d6d3d1; font-size: 1.05rem; margin-top: 6px;">Contemporary Indian Haute Gastronomy &middot; Diplomatic Enclave, Chanakyapuri</p>
+              </div>
+
+              <div class="menu-tabs">
+                <button type="button" class="menu-tab-btn active" id="stTab1" onclick="window.switchSTMenu(1)">Royal Degustation (7-Course)</button>
+                <button type="button" class="menu-tab-btn" id="stTab2" onclick="window.switchSTMenu(2)">Botanical Harvest (Vegetarian)</button>
+              </div>
+
+              <div id="stMenuContent" style="max-width: 680px; margin: 0 auto; background: rgba(26, 22, 20, 0.6); border: 1px solid rgba(212, 175, 55, 0.2); border-radius: 12px; padding: 28px;">
+                <div class="course-item">
+                  <div>
+                    <h4 style="font-size: 1.15rem; color: #f5f2eb; margin-bottom: 4px;">I. Kashmiri Morel &amp; Truffle Kulcha</h4>
+                    <p style="font-size: 0.88rem; color: #a8a29e; font-style: italic;">Charred Gucchi forest mushrooms, fermented butter foam, 24k vark</p>
+                  </div>
+                  <span style="color: #d4af37; font-weight: 600;">₹1,600</span>
+                </div>
+                <div class="course-item">
+                  <div>
+                    <h4 style="font-size: 1.15rem; color: #f5f2eb; margin-bottom: 4px;">II. Malabar Sea Bass in Raw Mango Broth</h4>
+                    <p style="font-size: 0.88rem; color: #a8a29e; font-style: italic;">Curry leaf oil, tender coconut ceviche, sea asparagus</p>
+                  </div>
+                  <span style="color: #d4af37; font-weight: 600;">₹2,400</span>
+                </div>
+                <div class="course-item">
+                  <div>
+                    <h4 style="font-size: 1.15rem; color: #f5f2eb; margin-bottom: 4px;">III. 48-Hour Awadhi Lamb Shank</h4>
+                    <p style="font-size: 0.88rem; color: #a8a29e; font-style: italic;">Bone marrow reduction, saffron rogani emulsion, sheermal crisp</p>
+                  </div>
+                  <span style="color: #d4af37; font-weight: 600;">₹3,200</span>
+                </div>
+              </div>
+
+              <!-- Reservation Booking Card -->
+              <div style="max-width: 680px; margin: 28px auto 0; background: #1a1614; border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 12px; padding: 24px; text-align: center;">
+                <h3 style="font-size: 1.25rem; color: #d4af37; margin-bottom: 12px;">Reserve Chef's Table Experience</h3>
+                <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px;">
+                  <select id="stGuests" style="background: #0d0b0a; color: #fff; border: 1px solid rgba(212,175,55,0.4); padding: 8px 14px; border-radius: 6px; font-family: sans-serif;">
+                    <option>2 Guests (Private Booth)</option>
+                    <option>4 Guests (Courtyard View)</option>
+                    <option>6 Guests (Chef's Counter)</option>
+                  </select>
+                  <select id="stSlot" style="background: #0d0b0a; color: #fff; border: 1px solid rgba(212,175,55,0.4); padding: 8px 14px; border-radius: 6px; font-family: sans-serif;">
+                    <option>Tonight &middot; 7:30 PM (2 tables left)</option>
+                    <option>Tonight &middot; 9:45 PM</option>
+                    <option>Tomorrow &middot; 8:00 PM</option>
+                  </select>
+                  <button type="button" onclick="window.bookSTTable()" style="background: #d4af37; color: #0d0b0a; font-weight: 700; border: none; padding: 8px 20px; border-radius: 6px; cursor: pointer; font-family: sans-serif;">
+                    Confirm Booking
+                  </button>
+                </div>
+                <p id="stBookingToast" style="display: none; color: #10b981; font-family: sans-serif; font-size: 0.85rem; font-weight: 600;">✓ Table Confirmed! Confirmation SMS &amp; valet directions sent to your phone.</p>
+              </div>
+            </div>
+          `;
+        }
+      },
+
+      'lakeview-residences': {
+        name: 'Lakeview Residences',
+        url: 'https://lakeview.residences.goodsites.demo',
+        render: function() {
+          return `
+            <div class="scene-lakeview">
+              <div style="display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 20px; margin-bottom: 28px;">
+                <div>
+                  <span style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.15em; color: #38bdf8; font-weight: 700;">Private Lakefront Enclave</span>
+                  <h1 style="font-size: 1.85rem; margin-top: 4px; font-weight: 600;">Lakeview Residences &middot; Udaipur</h1>
+                </div>
+                <div style="font-size: 1.25rem; font-weight: 700; color: #38bdf8;">From ₹14.5 Cr*</div>
+              </div>
+
+              <div class="estate-hero">
+                <div class="plan-card">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                    <h3 id="lvPlanTitle" style="font-size: 1.2rem; color: #fff;">Waterfront Signature Villa (Type A)</h3>
+                    <span id="lvPlanArea" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8; padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 600;">7,250 sq.ft</span>
+                  </div>
+
+                  <div style="width: 100%; aspect-ratio: 16/9; background: #0b131e; border-radius: 8px; overflow: hidden; position: relative;">
+                    <img src="thumbnails/lakeview-residences.jpg" alt="Luxury lakefront architectural residence" style="width: 100%; height: 100%; object-fit: cover;">
+                  </div>
+
+                  <div class="spec-grid">
+                    <div class="spec-item">
+                      <div style="font-size: 0.75rem; color: #94a3b8; text-transform: uppercase;">Bedrooms</div>
+                      <div style="font-size: 1.1rem; font-weight: 700;">5 En-suite Suites</div>
+                    </div>
+                    <div class="spec-item">
+                      <div style="font-size: 0.75rem; color: #94a3b8; text-transform: uppercase;">Private Pool</div>
+                      <div style="font-size: 1.1rem; font-weight: 700;">Infinity Edge (25m)</div>
+                    </div>
+                    <div class="spec-item">
+                      <div style="font-size: 0.75rem; color: #94a3b8; text-transform: uppercase;">Car Garage</div>
+                      <div style="font-size: 1.1rem; font-weight: 700;">4 Covered Bays</div>
+                    </div>
+                    <div class="spec-item">
+                      <div style="font-size: 0.75rem; color: #94a3b8; text-transform: uppercase;">Possession</div>
+                      <div style="font-size: 1.1rem; font-weight: 700;">December 2026</div>
+                    </div>
+                  </div>
+
+                  <div style="display: flex; gap: 12px;">
+                    <button type="button" onclick="window.switchLVPlan('A')" style="flex: 1; background: #38bdf8; color: #0b131e; font-weight: 700; border: none; padding: 10px; border-radius: 6px; cursor: pointer;">
+                      Villa Layout
+                    </button>
+                    <button type="button" onclick="window.switchLVPlan('B')" style="flex: 1; background: #1e293b; color: #f8fafc; font-weight: 600; border: 1px solid rgba(255,255,255,0.1); padding: 10px; border-radius: 6px; cursor: pointer;">
+                      Penthouse Layout
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Private Viewing Request -->
+                <div style="background: #111a28; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 24px;">
+                  <h3 style="font-size: 1.15rem; margin-bottom: 8px;">Schedule Private Site Inspection</h3>
+                  <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 16px;">Private helicopter charter transfer available from Udaipur International Airport.</p>
+                  
+                  <div style="margin-bottom: 12px;">
+                    <label style="font-size: 0.78rem; text-transform: uppercase; color: #94a3b8; font-weight: 600;">Representative Name</label>
+                    <input type="text" value="Rajesh Singhania" style="width: 100%; background: #0b131e; border: 1px solid rgba(255,255,255,0.1); padding: 8px 12px; border-radius: 6px; color: #fff; margin-top: 4px;">
+                  </div>
+                  <div style="margin-bottom: 16px;">
+                    <label style="font-size: 0.78rem; text-transform: uppercase; color: #94a3b8; font-weight: 600;">Phone / WhatsApp (+91)</label>
+                    <input type="tel" value="+91 98200 12345" style="width: 100%; background: #0b131e; border: 1px solid rgba(255,255,255,0.1); padding: 8px 12px; border-radius: 6px; color: #fff; margin-top: 4px;">
+                  </div>
+
+                  <button type="button" onclick="window.submitLVInspection()" style="width: 100%; background: #38bdf8; color: #0b131e; font-weight: 700; border: none; padding: 12px; border-radius: 6px; cursor: pointer;">
+                    Request VIP Dossier &amp; Tour
+                  </button>
+                  <p id="lvToast" style="display: none; color: #38bdf8; font-size: 0.85rem; font-weight: 600; margin-top: 10px; text-align: center;">✓ Dossier requested. Concierge will connect within 2 hours.</p>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      },
+
+      'meridian-works': {
+        name: 'Meridian Works',
+        url: 'https://meridianworks.ind.goodsites.demo',
+        render: function() {
+          return `
+            <div class="scene-meridian">
+              <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 18px; margin-bottom: 24px;">
+                <div>
+                  <div style="font-size: 0.75rem; font-weight: 700; color: #f59e0b; text-transform: uppercase; letter-spacing: 0.1em;">ISO 9001:2015 &amp; AS9100D Certified</div>
+                  <h1 style="font-size: 1.6rem; font-weight: 700; margin-top: 4px;">Meridian Works &middot; Precision CNC Engineering</h1>
+                </div>
+                <span class="stat-badge">Tolerance: &plusmn;0.005mm</span>
+              </div>
+
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 28px;">
+                <!-- Product / Machining Preview -->
+                <div>
+                  <div style="border-radius: 10px; overflow: hidden; background: #0a0d12; aspect-ratio: 16/10; border: 1px solid rgba(255,255,255,0.1);">
+                    <img src="thumbnails/meridian-works.jpg" alt="5-Axis CNC milling machine fabricating precision aerospace titanium" style="width: 100%; height: 100%; object-fit: cover;">
+                  </div>
+                  <div style="margin-top: 16px; font-size: 0.88rem; color: #94a3b8; line-height: 1.6;">
+                    5-Axis simultaneous Mazak CNC machining centers equipped with Renishaw optical in-line probing and high-pressure cryogenic mist cooling.
+                  </div>
+                </div>
+
+                <!-- Instant RFQ & Lead Time Calculator -->
+                <div class="calc-box">
+                  <h3 style="font-size: 1.15rem; color: #f59e0b; margin-bottom: 16px;">Instant Production RFQ Estimator</h3>
+                  
+                  <div style="margin-bottom: 14px;">
+                    <label style="font-size: 0.82rem; color: #cbd5e1; font-weight: 600;">Material Alloy Grade</label>
+                    <select id="mwAlloy" onchange="window.calcMWRFQ()" style="width: 100%; background: #0e1217; color: #fff; border: 1px solid rgba(255,255,255,0.15); padding: 8px 12px; border-radius: 6px; margin-top: 4px;">
+                      <option value="1.8">Titanium Grade 5 (Ti-6Al-4V) - Aerospace Spec</option>
+                      <option value="1.0">Stainless Steel 316L (Medical Grade)</option>
+                      <option value="0.7">Aircraft Aluminum 7075-T6</option>
+                    </select>
+                  </div>
+
+                  <div style="margin-bottom: 16px;">
+                    <div style="display: flex; justify-content: space-between; font-size: 0.82rem; color: #cbd5e1; font-weight: 600;">
+                      <span>Batch Quantity</span>
+                      <span id="mwQtyLabel" style="color: #f59e0b; font-family: monospace;">250 Units</span>
+                    </div>
+                    <input type="range" id="mwQty" min="10" max="2000" step="10" value="250" class="tool-slider" oninput="window.calcMWRFQ()">
+                  </div>
+
+                  <div style="background: #0e1217; padding: 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                    <div>
+                      <div style="font-size: 0.75rem; color: #94a3b8;">Estimated Unit Price</div>
+                      <div id="mwUnitPrice" style="font-size: 1.35rem; font-weight: 700; color: #f59e0b;">₹1,480 / pc</div>
+                    </div>
+                    <div style="text-align: right;">
+                      <div style="font-size: 0.75rem; color: #94a3b8;">Est. Turnaround</div>
+                      <div id="mwLeadTime" style="font-size: 1.1rem; font-weight: 700; color: #fff;">8 Business Days</div>
+                    </div>
+                  </div>
+
+                  <button type="button" onclick="window.submitMWRFQ()" style="width: 100%; background: #f59e0b; color: #000; font-weight: 700; border: none; padding: 12px; border-radius: 6px; cursor: pointer;">
+                    Upload STEP CAD File &amp; Request Quote
+                  </button>
+                  <p id="mwToast" style="display: none; color: #10b981; font-size: 0.85rem; font-weight: 600; margin-top: 10px; text-align: center;">✓ CAD portal link generated! Check your email.</p>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      },
+
+      'ledgerly': {
+        name: 'Ledgerly',
+        url: 'https://ledgerly.corp.goodsites.demo',
+        render: function() {
+          return `
+            <div class="scene-ledgerly">
+              <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 18px; margin-bottom: 24px;">
+                <div>
+                  <span style="font-size: 0.75rem; font-weight: 700; color: #10b981; text-transform: uppercase; letter-spacing: 0.1em;">Multi-Currency Corporate Treasury</span>
+                  <h1 style="font-size: 1.6rem; font-weight: 700; margin-top: 4px;">Ledgerly &middot; Real-time Settlement Terminal</h1>
+                </div>
+                <div style="text-align: right;">
+                  <span style="font-size: 0.75rem; color: #94a3b8;">Active Treasury Balance</span>
+                  <div style="font-size: 1.35rem; font-weight: 700; color: #10b981;">₹4,82,40,950.00</div>
+                </div>
+              </div>
+
+              <!-- Live FX Calculator -->
+              <div class="fx-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                  <h3 style="font-size: 1.15rem; color: #fff;">Automated Inward Remittance Calculator</h3>
+                  <span style="font-size: 0.78rem; background: rgba(16, 185, 129, 0.15); color: #10b981; padding: 4px 10px; border-radius: 6px; font-weight: 600;">Zero Forex Markup</span>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: center;">
+                  <div>
+                    <label style="font-size: 0.78rem; color: #94a3b8;">You Receive (Foreign Currency)</label>
+                    <div style="display: flex; gap: 8px; margin-top: 4px;">
+                      <input type="number" id="lgFxAmount" value="50000" oninput="window.calcLGFX()" style="flex: 1; background: #070a11; border: 1px solid rgba(255,255,255,0.15); padding: 8px 12px; border-radius: 6px; color: #fff; font-size: 1.1rem; font-weight: 600;">
+                      <select id="lgFxCurr" onchange="window.calcLGFX()" style="background: #070a11; border: 1px solid rgba(255,255,255,0.15); color: #fff; padding: 8px 12px; border-radius: 6px; font-weight: 600;">
+                        <option value="87.2">USD ($)</option>
+                        <option value="93.5">EUR (€)</option>
+                        <option value="64.8">SGD (S$)</option>
+                        <option value="110.4">GBP (£)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div style="font-size: 1.4rem; color: #94a3b8; padding-top: 18px;">&rarr;</div>
+
+                  <div>
+                    <label style="font-size: 0.78rem; color: #94a3b8;">Credited to Current Account (INR)</label>
+                    <div id="lgInrCredited" style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); padding: 8px 14px; border-radius: 6px; color: #10b981; font-size: 1.25rem; font-weight: 700; margin-top: 4px;">
+                      ₹43,60,000.00
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Live Webhook Feed & Simulator -->
+              <div style="margin-top: 24px; background: #0d1527; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 20px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                  <h4 style="font-size: 0.95rem; color: #fff;">Automated Webhook Dispatch Stream</h4>
+                  <button type="button" onclick="window.fireLGWebhook()" style="background: #10b981; color: #000; font-weight: 700; border: none; padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 0.8rem;">
+                    Simulate Webhook Event &rarr;
+                  </button>
+                </div>
+                <pre id="lgWebhookCode" style="background: #070a11; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 12px; color: #34d399; font-family: monospace; font-size: 0.78rem; overflow-x: auto;">
+{
+  "event": "settlement.completed",
+  "id": "set_98a72b1",
+  "amount_inr": 4360000.00,
+  "gst_deducted": 0.00,
+  "firc_doc_status": "AUTO_GENERATED",
+  "bank_ref": "HDFC-NRE-781902"
+}</pre>
+              </div>
+            </div>
+          `;
+        }
+      }
+    };
+
+    // Modal Control Functions
+    function openDemo(slug) {
+      const demo = DEMO_PROJECTS[slug];
+      if (!demo) return;
+
+      const backdrop = document.getElementById('demoModalBackdrop');
+      const urlBar = document.getElementById('demoModalUrl');
+      const frameContainer = document.getElementById('demoFrameContainer');
+
+      urlBar.textContent = demo.url;
+      frameContainer.innerHTML = demo.render();
+      backdrop.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDemoModal() {
+      const backdrop = document.getElementById('demoModalBackdrop');
+      backdrop.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    function setDemoViewport(vp) {
+      const frameContainer = document.getElementById('demoFrameContainer');
+      const buttons = document.querySelectorAll('.vp-btn');
+      
+      buttons.forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-vp') === vp);
+      });
+
+      frameContainer.className = 'demo-frame-container viewport-' + vp;
+    }
+
+    // Close on Escape Key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeDemoModal();
+      }
+    });
+
+    // Close on backdrop click (outside window)
+    document.getElementById('demoModalBackdrop')?.addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeDemoModal();
+      }
+    });
+
+    // ==========================================
+    // INTERACTIVE METHODS FOR SPECIFIC DEMO SCENES
+    // ==========================================
+    // Thread & Tone
+    window.selectTTSwatch = function(color, name, img) {
+      document.querySelectorAll('.scene-thread .swatch').forEach(s => s.classList.remove('selected'));
+      event.target.classList.add('selected');
+      document.getElementById('ttSwatchName').textContent = name;
+    };
+
+    window.updateTTCurrency = function(curr) {
+      const price = document.getElementById('ttPriceTag');
+      price.textContent = curr === 'USD' ? '$115' : '₹8,450';
+    };
+
+    window.addTTCart = function() {
+      const count = document.getElementById('ttCartCount');
+      count.textContent = parseInt(count.textContent) + 1;
+      const toast = document.getElementById('ttToast');
+      toast.style.display = 'block';
+      setTimeout(() => { toast.style.display = 'none'; }, 2500);
+    };
+
+    // Plotline
+    window.movePlotlineCard = function(cardId, targetColId) {
+      const card = document.getElementById(cardId);
+      const target = document.getElementById(targetColId);
+      if (card && target) {
+        target.appendChild(card);
+        card.style.transform = 'scale(1.05)';
+        setTimeout(() => { card.style.transform = 'none'; }, 200);
+      }
+    };
+
+    window.triggerPlotlineDeploy = function() {
+      const status = document.getElementById('plDeployStatus');
+      status.textContent = '●  Building deployment bundle & running Cypress tests...';
+      status.style.color = '#fbbf24';
+      setTimeout(() => {
+        status.textContent = '✓ Deployed to Production in 2.4s (Commit 7a91bf)';
+        status.style.color = '#10b981';
+      }, 1500);
+    };
+
+    // Saffron Table
+    window.switchSTMenu = function(num) {
+      document.getElementById('stTab1').classList.toggle('active', num === 1);
+      document.getElementById('stTab2').classList.toggle('active', num === 2);
+      const content = document.getElementById('stMenuContent');
+      if (num === 2) {
+        content.innerHTML = `
+          <div class="course-item">
+            <div>
+              <h4 style="font-size: 1.15rem; color: #f5f2eb; margin-bottom: 4px;">I. Roasted Water Chestnut &amp; Lotus Stem Chaat</h4>
+              <p style="font-size: 0.88rem; color: #a8a29e; font-style: italic;">Himalayan wild mint foam, tamarind pearls, pomegranate crunch</p>
+            </div>
+            <span style="color: #d4af37; font-weight: 600;">₹1,400</span>
+          </div>
+          <div class="course-item">
+            <div>
+              <h4 style="font-size: 1.15rem; color: #f5f2eb; margin-bottom: 4px;">II. Smoked Jackfruit Haleem</h4>
+              <p style="font-size: 0.88rem; color: #a8a29e; font-style: italic;">Slow-cooked broken wheat, caramelized rose petals, garlic naan</p>
+            </div>
+            <span style="color: #d4af37; font-weight: 600;">₹2,100</span>
+          </div>
+        `;
+      } else {
+        content.innerHTML = `
+          <div class="course-item">
+            <div>
+              <h4 style="font-size: 1.15rem; color: #f5f2eb; margin-bottom: 4px;">I. Kashmiri Morel &amp; Truffle Kulcha</h4>
+              <p style="font-size: 0.88rem; color: #a8a29e; font-style: italic;">Charred Gucchi forest mushrooms, fermented butter foam, 24k vark</p>
+            </div>
+            <span style="color: #d4af37; font-weight: 600;">₹1,600</span>
+          </div>
+          <div class="course-item">
+            <div>
+              <h4 style="font-size: 1.15rem; color: #f5f2eb; margin-bottom: 4px;">II. Malabar Sea Bass in Raw Mango Broth</h4>
+              <p style="font-size: 0.88rem; color: #a8a29e; font-style: italic;">Curry leaf oil, tender coconut ceviche, sea asparagus</p>
+            </div>
+            <span style="color: #d4af37; font-weight: 600;">₹2,400</span>
+          </div>
+        `;
+      }
+    };
+
+    window.bookSTTable = function() {
+      const toast = document.getElementById('stBookingToast');
+      toast.style.display = 'block';
+      setTimeout(() => { toast.style.display = 'none'; }, 3000);
+    };
+
+    // Lakeview Residences
+    window.switchLVPlan = function(type) {
+      const title = document.getElementById('lvPlanTitle');
+      const area = document.getElementById('lvPlanArea');
+      if (type === 'B') {
+        title.textContent = 'Sky Penthouse & Private Helipad (Type B)';
+        area.textContent = '4,850 sq.ft';
+      } else {
+        title.textContent = 'Waterfront Signature Villa (Type A)';
+        area.textContent = '7,250 sq.ft';
+      }
+    };
+
+    window.submitLVInspection = function() {
+      const toast = document.getElementById('lvToast');
+      toast.style.display = 'block';
+      setTimeout(() => { toast.style.display = 'none'; }, 3500);
+    };
+
+    // Meridian Works
+    window.calcMWRFQ = function() {
+      const alloy = parseFloat(document.getElementById('mwAlloy').value);
+      const qty = parseInt(document.getElementById('mwQty').value);
+      document.getElementById('mwQtyLabel').textContent = qty + ' Units';
+      
+      const baseCost = 950 * alloy;
+      const discount = Math.min(0.35, (qty / 2000) * 0.35);
+      const finalUnit = Math.round(baseCost * (1 - discount));
+      document.getElementById('mwUnitPrice').textContent = '₹' + finalUnit.toLocaleString('en-IN') + ' / pc';
+
+      const leadDays = qty > 1000 ? '14 Business Days' : (qty > 300 ? '8 Business Days' : '4 Business Days');
+      document.getElementById('mwLeadTime').textContent = leadDays;
+    };
+
+    window.submitMWRFQ = function() {
+      const toast = document.getElementById('mwToast');
+      toast.style.display = 'block';
+      setTimeout(() => { toast.style.display = 'none'; }, 3000);
+    };
+
+    // Ledgerly
+    window.calcLGFX = function() {
+      const rate = parseFloat(document.getElementById('lgFxCurr').value);
+      const amt = parseFloat(document.getElementById('lgFxAmount').value) || 0;
+      const inr = Math.round(amt * rate);
+      document.getElementById('lgInrCredited').textContent = '₹' + inr.toLocaleString('en-IN') + '.00';
+    };
+
+    window.fireLGWebhook = function() {
+      const el = document.getElementById('lgWebhookCode');
+      const randomId = 'set_' + Math.random().toString(36).substring(2, 9);
+      const amt = (Math.random() * 5000000 + 100000).toFixed(2);
+      el.textContent = JSON.stringify({
+        event: "settlement.completed",
+        id: randomId,
+        amount_inr: parseFloat(amt),
+        timestamp: new Date().toISOString(),
+        firc_doc_status: "AUTO_GENERATED",
+        bank_ref: "HDFC-NRE-" + Math.floor(Math.random() * 899999 + 100000)
+      }, null, 2);
+    };
+  </script>
+
+
+  <!-- Google Sheets Lead Capture Integration -->
+  <script>
+    (function initGoogleSheetsForms() {
+      // Paste your deployed Google Apps Script Web App URL below:
+      const GOOGLE_SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL';
+
+      async function submitToGoogleSheets(payload, formEl, submitBtn, statusEl) {
+        const originalBtnHtml = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.style.opacity = '0.75';
+        submitBtn.textContent = 'Sending...';
+        statusEl.className = 'form-status';
+        statusEl.textContent = '';
+
+        try {
+          if (GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL !== 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL') {
+            await fetch(GOOGLE_SCRIPT_URL, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(payload)
+            });
+          } else {
+            console.warn('Google Sheets Web App URL is not set yet. Payload:', payload);
+          }
+
+          statusEl.className = 'form-status success';
+          statusEl.textContent = 'Thank you! Your request has been received. Our team will contact you within 1 working day.';
+          formEl.reset();
+        } catch (err) {
+          console.error('Submission error:', err);
+          statusEl.className = 'form-status error';
+          statusEl.textContent = 'Could not submit right now. Please WhatsApp us at +91 9718392257 or email hello@goodsites.in.';
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.style.opacity = '1';
+          submitBtn.innerHTML = originalBtnHtml;
+        }
+      }
+
+      const heroForm = document.getElementById('heroLeadForm');
+      if (heroForm) {
+        heroForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          const serviceSelect = document.getElementById('hero-service');
+          const payload = {
+            source: 'Hero Lead Form',
+            name: document.getElementById('hero-name').value.trim(),
+            phone: document.getElementById('hero-phone').value.trim(),
+            email: '',
+            service: serviceSelect.options[serviceSelect.selectedIndex].text,
+            notes: ''
+          };
+          submitToGoogleSheets(
+            payload,
+            heroForm,
+            heroForm.querySelector('button[type="submit"]'),
+            document.getElementById('heroFormStatus')
+          );
+        });
+      }
+
+      const contactForm = document.getElementById('contactLeadForm');
+      if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          const pkgSelect = document.getElementById('package');
+          const payload = {
+            source: 'Contact Form',
+            name: document.getElementById('name').value.trim(),
+            phone: '',
+            email: document.getElementById('email').value.trim(),
+            service: pkgSelect.options[pkgSelect.selectedIndex].text,
+            notes: document.getElementById('notes').value.trim()
+          };
+          submitToGoogleSheets(
+            payload,
+            contactForm,
+            contactForm.querySelector('button[type="submit"]'),
+            document.getElementById('contactFormStatus')
+          );
+        });
+      }
     })();
   </script>
 
