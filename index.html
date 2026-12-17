@@ -95,7 +95,6 @@
       letter-spacing: -0.02em;
     }
 
-    /* Poppins typography: max clamp calibrated for 360px mobile viewports */
     h1 {
       font-size: clamp(1.9rem, 5.2vw, 3.25rem);
       margin-bottom: 1rem;
@@ -126,7 +125,6 @@
       color: var(--accent-hover);
     }
 
-    /* Form Controls: Explicit Poppins & Fallback Stack */
     input, button, select, textarea {
       font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", sans-serif;
       font-size: 0.95rem;
@@ -140,7 +138,6 @@
       padding: 0 20px;
     }
 
-    /* Navigation Bar */
     .header {
       position: sticky;
       top: 0;
@@ -286,11 +283,10 @@
       background: var(--surface);
     }
 
-    /* Interactive Mouse-Following Green Glow Effect */
     .hero-section {
       position: relative;
       overflow: hidden;
-      padding: clamp(40px, 6vw, 76px) 0 clamp(48px, 7vw, 84px);
+      padding: clamp(20px, 3vw, 36px) 0 clamp(40px, 5vw, 64px);
     }
 
     .hero-glow-layer {
@@ -328,11 +324,6 @@
     .hero-section .container {
       position: relative;
       z-index: 1;
-    }
-
-    /* Hero Section with Split 2-Column Grid */
-    .hero-section {
-      padding: clamp(20px, 3vw, 36px) 0 clamp(40px, 5vw, 64px);
     }
 
     .hero-grid {
@@ -408,59 +399,6 @@
       flex-shrink: 0;
     }
 
-    /* Hero Lead Card (Right Side) */
-    .hero-lead-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: clamp(18px, 2.5vw, 24px);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
-      position: relative;
-    }
-
-    [data-theme="light"] .hero-lead-card {
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.06);
-    }
-
-    .hero-form-badge {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-glow);
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-      letter-spacing: 0.02em;
-    }
-
-    .hero-lead-header h3 {
-      font-size: clamp(1.2rem, 2.5vw, 1.35rem);
-      font-weight: 700;
-      margin-bottom: 6px;
-      color: var(--ink);
-    }
-
-    .hero-lead-header p {
-      font-size: 0.825rem;
-      color: var(--muted);
-      margin-bottom: 14px;
-      line-height: 1.45;
-    }
-
-    .hero-lead-form {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .hero-lead-form .form-group input,
-    .hero-lead-form .form-group select,
-    .hero-lead-form .form-group textarea {
-      padding: 9px 12px;
-      font-size: 0.875rem;
-    }
-
     .hero-submit-btn {
       width: 100%;
       padding: 13px 18px;
@@ -470,24 +408,6 @@
       margin-top: 4px;
     }
 
-    .hero-form-micro {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      font-size: 0.775rem;
-      color: var(--muted);
-      text-align: center;
-      margin-top: 4px;
-      line-height: 1.4;
-    }
-
-    .hero-form-micro svg {
-      color: var(--accent);
-      flex-shrink: 0;
-    }
-
-    /* Stats Grid rule with Poppins explicitly defined */
     .stats {
       font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", sans-serif;
       display: grid;
@@ -503,6 +423,9 @@
 
     .stat-item {
       text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
 
     .stat-number {
@@ -519,14 +442,13 @@
       font-weight: 500;
     }
 
-    /* Section Tag & Headers (Increased Size) */
     .section-tag {
-      font-size: 0.95rem;
-      font-weight: 700;
+      font-size: 0.825rem;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       color: var(--accent);
-      margin-bottom: 12px;
+      margin-bottom: 8px;
       display: inline-block;
     }
 
@@ -536,14 +458,6 @@
       margin-bottom: 0.85rem;
       font-weight: 700;
       color: var(--ink);
-    }
-
-    /* Stat Cards with Icons */
-    .stat-item {
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
     }
 
     .stat-icon {
@@ -563,31 +477,6 @@
       height: 22px;
     }
 
-    /* Pricing Package Icons */
-    .pkg-title-wrapper {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .pkg-icon {
-      width: 30px;
-      height: 30px;
-      border-radius: 6px;
-      background: var(--accent-glow);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--accent);
-      flex-shrink: 0;
-    }
-
-    .pkg-icon svg {
-      width: 17px;
-      height: 17px;
-    }
-
-    /* Social Icons Styling */
     .social-contact-wrapper {
       margin-top: 16px;
       padding-top: 16px;
@@ -667,34 +556,17 @@
       margin-bottom: 6px;
     }
 
-    /* Section Header */
     .section-header {
       text-align: center;
       max-width: 680px;
       margin: 0 auto clamp(36px, 6vw, 54px);
     }
 
-    .section-tag {
-      font-size: 0.825rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
-
-    /* Services Grid */
     .services-section {
       padding: clamp(48px, 8vw, 80px) 0;
       background: var(--surface);
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
-    }
-
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px;
     }
 
     .service-card {
@@ -749,7 +621,6 @@
       font-weight: 600;
     }
 
-    /* Why Section (.wh & .wh b rules) */
     .why-section {
       padding: clamp(54px, 8vw, 88px) 0;
     }
@@ -768,7 +639,6 @@
       position: relative;
     }
 
-    /* Explicit requirement: .wh b rule uses Poppins and bold weight */
     .wh b {
       font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", sans-serif;
       font-weight: 700;
@@ -798,57 +668,11 @@
       margin-bottom: 12px;
     }
 
-    /* Pricing Section */
     .pricing-section {
       padding: clamp(48px, 8vw, 88px) 0;
       background: var(--surface);
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
-    }
-
-    .pricing-table-wrapper {
-      overflow-x: auto;
-      border-radius: var(--radius);
-      border: 1px solid var(--line);
-      background: var(--bg);
-      margin-bottom: 2rem;
-    }
-
-    .pricing-table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-      font-size: 0.92rem;
-      min-width: 650px;
-    }
-
-    .pricing-table th, .pricing-table td {
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .pricing-table th {
-      background: var(--surface-elevated);
-      font-weight: 600;
-      color: var(--ink);
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .pricing-table tr:last-child td {
-      border-bottom: none;
-    }
-
-    .pricing-table td.pkg-name {
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    .pricing-table td.pkg-price {
-      font-weight: 700;
-      color: var(--accent);
-      white-space: nowrap;
     }
 
     .pricing-notes {
@@ -861,7 +685,6 @@
       border-radius: var(--radius-sm);
     }
 
-    /* Contact Section */
     .contact-section {
       padding: clamp(54px, 8vw, 96px) 0;
     }
@@ -932,7 +755,6 @@
       transition: border-color 0.2s;
     }
 
-    /* Disappear prototype / placeholder text on mouse click & focus */
     .form-group input:focus::placeholder,
     .form-group textarea:focus::placeholder {
       opacity: 0 !important;
@@ -954,7 +776,6 @@
       border-color: var(--accent);
     }
 
-    /* Footer */
     .footer {
       border-top: 1px solid var(--line);
       padding: 40px 0 24px;
@@ -994,16 +815,12 @@
       color: var(--ink);
     }
 
-    /* Mobile adjustments for 360px viewport */
     @media (max-width: 480px) {
       .container {
         padding: 0 16px;
       }
       .hero-grid {
         gap: 28px;
-      }
-      .hero-lead-card {
-        padding: 20px 16px;
       }
       .hero-trust-list {
         flex-direction: column;
@@ -1025,10 +842,6 @@
       }
     }
 
-    
-
-
-    /* Hero Funnel Visual Card (Right Column) */
     .hero-funnel-card {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -1135,7 +948,6 @@
       color: #0c0f14;
     }
 
-    /* Continuous Infinite Logo Marquee */
     .marquee-section {
       padding: 20px 0;
       border-top: 1px solid var(--line);
@@ -1209,7 +1021,6 @@
       flex-shrink: 0;
     }
 
-    /* Services Primary 3-Col + Add-On Card */
     .services-primary-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -1248,7 +1059,6 @@
       margin-bottom: 6px;
     }
 
-    /* Modern Conversion Pricing Cards */
     .pricing-cards-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -1364,7 +1174,6 @@
       }
     }
 
-    /* Consent Checkbox & Form WhatsApp Bar */
     .consent-label {
       display: flex;
       align-items: flex-start;
@@ -1404,7 +1213,6 @@
       color: var(--ink);
     }
 
-    /* Privacy Policy Modal */
     .privacy-modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1475,7 +1283,6 @@
       line-height: 1.6;
       margin-bottom: 10px;
     }
-
   </style>
 </head>
 <body>
@@ -1509,7 +1316,6 @@
 
         <div class="header-actions">
           <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle light/dark theme" title="Toggle theme">
-            <!-- Moon icon for dark theme (default), Sun for light -->
             <svg id="themeIcon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
             </svg>
@@ -1526,7 +1332,6 @@
       <div class="hero-glow-layer" aria-hidden="true"><div class="hero-glow-orb"></div></div>
       <div class="container">
         <div class="hero-grid">
-          <!-- Left Column: Positioning & CTAs -->
           <div class="hero-content">
             <h1 class="hero-title">
               Turn Your Digital Presence Into A <br>
@@ -1562,7 +1367,6 @@
             </div>
           </div>
 
-          <!-- Right Column: Lead Generation System Architecture -->
           <div class="hero-funnel-card">
             <h3 class="hero-funnel-title">How Your Growth System Works</h3>
             <p class="hero-funnel-sub">Three connected parts built to bring in qualified enquiries every day.</p>
@@ -1597,7 +1401,6 @@
           </div>
         </div>
 
-        <!-- Honest, Verifiable Value Strip (.stats) -->
         <div class="stats">
           <div class="stat-item">
             <div class="stat-icon">
@@ -1696,10 +1499,7 @@
       </div>
     </section>
 
-
-    <!-- Concept Portfolios & Live Prototypes (Work Across 6 Industries) -->
-
-    <!-- Why GoodSites.in Section (.wh and .wh b rules) -->
+    <!-- Why GoodSites.in Section -->
     <section id="why" class="why-section">
       <div class="container">
         <div class="section-header">
@@ -1752,7 +1552,6 @@
         </div>
 
         <div class="pricing-cards-grid">
-          <!-- Card 1 -->
           <div class="pricing-card">
             <h3>Website Development &amp; Landing Pages</h3>
             <div class="pricing-price-main">Starting at ₹15,000</div>
@@ -1767,7 +1566,6 @@
             <a href="#enquiry-form" class="btn btn-outline" onclick="selectPricingService('Website Development & Landing Pages')" style="width: 100%; justify-content: center;">Get Quote</a>
           </div>
 
-          <!-- Card 2 (Most Popular) -->
           <div class="pricing-card popular">
             <span class="popular-badge">Most Popular</span>
             <h3>Meta Ads &amp; Lead Generation</h3>
@@ -1783,7 +1581,6 @@
             <a href="#enquiry-form" class="btn btn-primary" onclick="selectPricingService('Meta Ads & Lead Generation')" style="width: 100%; justify-content: center;">Book Free Consultation</a>
           </div>
 
-          <!-- Card 3 -->
           <div class="pricing-card">
             <h3>WhatsApp Marketing &amp; Lead Management</h3>
             <div class="pricing-price-main">Custom Setup &amp; Flow</div>
@@ -2030,10 +1827,8 @@
 
       function updateIcon(isDark) {
         if (isDark) {
-          // Moon icon
           themeIcon.innerHTML = '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>';
         } else {
-          // Sun icon
           themeIcon.innerHTML = '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>';
         }
       }
@@ -2045,7 +1840,6 @@
         updateIcon(nextTheme === 'dark');
       });
 
-      // Show header CTA button on larger screens
       if (window.innerWidth > 640) {
         const headerCta = document.getElementById('headerCta');
         if (headerCta) headerCta.style.display = 'inline-flex';
@@ -2147,8 +1941,6 @@
     })();
   </script>
 
-
-
   <!-- Analytics Tracking, Pricing Auto-Select, Privacy Modal & 14-Col Google Sheets Integration -->
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -2158,16 +1950,9 @@
       window.dataLayer.push(payload);
       console.log('[GoodSites Track]', eventName, params || {});
 
-      // GA4 placeholder (uncomment once GA4 measurement ID is added):
-      // if (typeof gtag === 'function') { gtag('event', eventName, params || {}); }
-
-      // Meta Pixel (ID: 2217287705563677)
-      if (typeof fbq === 'function') {
-        if (eventName === 'lead_form_submit') {
-          fbq('track', 'Lead', params || {});
-        } else {
-          fbq('trackCustom', eventName, params || {});
-        }
+      // Custom events only (Meta Lead ab GTM ke thank-you.html trigger se fire hoga)
+      if (typeof fbq === 'function' && eventName !== 'lead_form_submit') {
+        fbq('trackCustom', eventName, params || {});
       }
     }
 
@@ -2258,16 +2043,12 @@
             body: JSON.stringify(payload)
           });
 
-          trackEvent('lead_form_submit', { service: serviceVal, budget: budgetVal });
-
-          statusEl.className = 'form-status success';
-          statusEl.textContent = 'Thank you! Your enquiry (' + payload.leadId + ') has been received. Our team will contact you within 1 working day.';
-          formEl.reset();
+          // Successful submit ke baad thank-you.html par redirect (bina URL mein naam/phone ke)
+          window.location.href = "thank-you.html";
         } catch (err) {
           console.error('Submission error:', err);
           statusEl.className = 'form-status error';
           statusEl.textContent = 'Could not submit right now. Please WhatsApp us at +91 9718392257 or email hello@goodsites.in.';
-        } finally {
           submitBtn.disabled = false;
           submitBtn.style.opacity = '1';
           submitBtn.innerHTML = originalBtnHtml;
