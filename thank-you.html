@@ -11,36 +11,90 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Thank You | GoodSites.in</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #0b0f19;
-      color: #ffffff;
+      font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at 50% 45%, rgba(0, 210, 157, 0.08) 0%, rgba(12, 15, 20, 0) 65%), #0c0f14;
+      color: #f8fafc;
       display: flex;
       align-items: center;
       justify-content: center;
       min-height: 100vh;
       text-align: center;
       padding: 20px;
+      -webkit-font-smoothing: antialiased;
     }
     .card {
+      width: 100%;
       max-width: 480px;
-      background: #141a2b;
-      padding: 40px 28px;
+      background: #141923;
+      padding: 42px 28px;
       border-radius: 16px;
-      border: 1px solid #242d45;
+      border: 1px solid rgba(0, 210, 157, 0.25);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
-    h1 { margin: 0 0 12px; font-size: 28px; }
-    p { color: #b8c2db; line-height: 1.6; margin-bottom: 24px; }
-    a {
-      display: inline-block;
-      background: #2563eb;
-      color: #fff;
+    .check-badge {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: rgba(0, 210, 157, 0.14);
+      border: 2px solid #00d29d;
+      color: #00d29d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 700;
+      box-shadow: 0 0 24px rgba(0, 210, 157, 0.2);
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.65rem, 4vw, 2rem);
+      font-weight: 700;
+      color: #f8fafc;
+      letter-spacing: -0.02em;
+    }
+    p {
+      color: #94a3b8;
+      font-size: 0.96rem;
+      line-height: 1.65;
+      margin: 0 0 28px;
+    }
+    a.home-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      background: #00d29d;
+      color: #0c0f14;
       text-decoration: none;
-      padding: 12px 24px;
-      border-radius: 8px;
-      font-weight: 600;
+      padding: 12px 28px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      box-shadow: 0 6px 20px rgba(0, 210, 157, 0.25);
+    }
+    a.home-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 28px rgba(0, 210, 157, 0.38);
+    }
+    @media (max-width: 480px) {
+      .card {
+        padding: 34px 20px;
+      }
+      a.home-btn {
+        width: 100%;
+      }
     }
   </style>
 </head>
@@ -51,9 +105,10 @@
   <!-- End Google Tag Manager (noscript) -->
 
   <div class="card">
+    <div class="check-badge" aria-hidden="true">&#10003;</div>
     <h1>Thank You!</h1>
     <p>Your enquiry has been received. Our team will review your requirements and reach out within 1 working day.</p>
-    <a href="index.html">Back to Home</a>
+    <a href="index.html" class="home-btn">Back to Home</a>
   </div>
 </body>
 </html>
