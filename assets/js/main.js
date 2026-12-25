@@ -177,23 +177,23 @@ function selectPricingService(serviceName) {
       if (charIndex <= 0) {
         isDeleting = false;
         phraseIndex = (phraseIndex + 1) % phrases.length;
-        setTimeout(tick, 350);
+        setTimeout(tick, 250);
         return;
       }
-      setTimeout(tick, 35);
+      setTimeout(tick, 17);
     } else {
       charIndex++;
       el.textContent = currentPhrase.substring(0, charIndex);
       if (charIndex >= currentPhrase.length) {
         isDeleting = true;
-        setTimeout(tick, 2000);
+        setTimeout(tick, 5000);
         return;
       }
-      setTimeout(tick, 65);
+      setTimeout(tick, 32);
     }
   }
 
-  setTimeout(tick, 2000);
+  setTimeout(tick, 5000);
 })();
 
 (function initFaqAccordion() {
